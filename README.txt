@@ -1,0 +1,12 @@
+EJAZULHAQ DAR - FREE PERSONAL WEBSITE
+
+1. Extract this ZIP file.
+2. Add your own photo in this folder and name it exactly: profile.jpg
+3. Upload index.html, style.css and profile.jpg to your GitHub repository.
+4. In GitHub: Settings > Pages > Deploy from a branch > main > / (root) > Save.
+5. Your free website address will look like https://YOUR-USERNAME.github.io/
+
+IMPORTANT:
+- GitHub Pages hosting is free for a public repository.
+- Google listing is not automatic. After publishing, add your exact website URL to Google Search Console and submit the sitemap after we create it for your exact URL.
+- Replace YOUR-EMAIL@example.com in index.html with your email, or leave it as it is until you are ready.

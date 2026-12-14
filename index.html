@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejazulhaq Dar | Personal Website</title>
+  <meta name="description" content="Welcome to the official personal website of Ejazulhaq Dar. Learn more about his profile, interests and contact information.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#101827">
+  <meta property="og:title" content="Ejazulhaq Dar | Personal Website">
+  <meta property="og:description" content="The official personal website of Ejazulhaq Dar.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">ED<span>.</span></a>
+    <nav><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO MY WEBSITE</p>
+        <h1>Ejazulhaq <span>Dar</span></h1>
+        <p class="intro">A personal space to share my journey, interests and updates.</p>
+        <a class="cta" href="#about">Discover More <b>→</b></a>
+      </div>
+      <div class="portrait-wrap">
+        <img src="profile.jpg" alt="Portrait of Ejazulhaq Dar" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="portrait-placeholder">Add your<br>profile photo</div>
+      </div>
+      <div class="glow"></div>
+    </section>
+
+    <section class="about section" id="about">
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+      <h2>About <span>Me</span></h2>
+      <p class="body-copy">Welcome! I’m Ejazulhaq Dar. This is my official personal website, where I can share information about myself, my interests and future updates. Thank you for visiting.</p>
+      <div class="mini-cards">
+        <article><div class="number">01</div><h3>My Profile</h3><p>A simple introduction and personal profile.</p></article>
+        <article><div class="number">02</div><h3>My Interests</h3><p>Things I enjoy, learn and care about.</p></article>
+        <article><div class="number">03</div><h3>Stay Connected</h3><p>Use the contact section to get in touch.</p></article>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p>
+      <h2>Get in <span>Touch</span></h2>
+      <p class="body-copy">Thank you for visiting my website. You can add your email or social media links here.</p>
+      <a class="cta" href="mailto:YOUR-EMAIL@example.com">Contact Me <b>↗</b></a>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Ejazulhaq Dar. All rights reserved.</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
