@@ -1,7 +1,15 @@
 EJAZULHAQ DAR - FREE PERSONAL WEBSITE
 
 1. Extract this ZIP file.
-2. Add your own photo in this folder and name it exactly: profile.jpg
+2. Add your own photo in this folder and name it exactly: profile.pic1.jpg
+pic2.jpg
+pic3.jpg
+pic4.jpg
+pic5.jpg
+pic6.jpg
+pic7.jpg
+pic8.jpg
+pic9.jpg
 3. Upload index.html, style.css and profile.jpg to your GitHub repository.
 4. In GitHub: Settings > Pages > Deploy from a branch > main > / (root) > Save.
 5. Your free website address will look like https://YOUR-USERNAME.github.io/
