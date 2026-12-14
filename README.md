@@ -1,3 +1,3 @@
 # Ejaz-ul-haq-dar-
 Like comments share and subscribe 
-<img src="07-friends-event.jpg">
+<img src="07-friends-main.jpg">
