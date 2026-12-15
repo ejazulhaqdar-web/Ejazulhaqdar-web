@@ -1,128 +1,59 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejaz Ul Haq Dar | Official Website</title>
-<meta name="description" content="Welcome to the official website of Ejaz Ul Haq Dar.">
-<meta name="theme-color" content="#080b12">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#080b12;color:white;line-height:1.7}
-header{background:#101521;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #30384a;position:sticky;top:0;z-index:10}
-.logo{color:#d6b56d;font-size:20px;font-weight:bold}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#d6b56d}
-.hero{min-height:85vh;display:flex;justify-content:center;align-items:center;gap:55px;padding:65px 8%;flex-wrap:wrap;text-align:center}
-.hero img{width:250px;height:250px;object-fit:cover;border-radius:50%;border:5px solid #d6b56d;box-shadow:0 0 35px #d6b56d55}
-.hero-content{max-width:570px}
-.gold{color:#d6b56d}
-.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.2;margin:15px 0}
-.hero p{color:#b6c0d0;margin:15px 0 25px}
-.btn{display:inline-block;background:#d6b56d;color:#080b12;text-decoration:none;padding:11px 23px;border-radius:7px;font-weight:bold;margin:5px}
-.btn:hover{background:white}
-section{padding:75px 8%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:34px;color:#d6b56d}
-.section-title p{color:#aeb7c8}
-.card{max-width:850px;margin:auto;background:#111827;border:1px solid #293448;padding:35px;border-radius:15px;text-align:center}
-.card p{color:#bac4d3}
-.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:850px;margin:auto}
-.social{display:block;background:#151e2e;border:1px solid #344157;padding:20px;text-align:center;border-radius:12px;color:white;text-decoration:none;font-weight:bold;transition:.2s}
-.social:hover{border-color:#d6b56d;transform:translateY(-4px);color:#d6b56d}
-.gallery{background:#0d121d}
-.gallery img{width:100%;max-width:320px;display:block;margin:auto;border-radius:12px;border:2px solid #d6b56d}
-footer{text-align:center;background:#05070c;padding:25px;color:#929bad;border-top:1px solid #252c3a}
-@media(max-width:600px){
-header{justify-content:center;gap:14px}
-nav{justify-content:center;gap:13px}
-.hero{padding-top:45px}
-.hero img{width:210px;height:210px}
-section{padding:55px 6%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EJAZ UL HAQ | Personal Website</title>
+  <meta name="description" content="Official personal website of Ejaz Ul Haq.">
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#0d1117;color:#fff}
+    .hero{min-height:78vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .slides,.shade{position:absolute;inset:0}.slides img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 18s infinite}
+    .slides img:nth-child(1){animation-delay:0s}.slides img:nth-child(2){animation-delay:6s}.slides img:nth-child(3){animation-delay:12s}
+    @keyframes show{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
+    .shade{background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.35))}
+    .intro{position:relative;z-index:2;padding:32px 18px}
+    .profile{width:150px;height:150px;object-fit:cover;object-position:center 20%;border-radius:50%;border:5px solid white;box-shadow:0 8px 30px #0008}
+    h1{font-size:clamp(30px,6vw,54px);margin:18px 0 8px;letter-spacing:2px}
+    .intro p{font-size:18px;margin:0}
+    nav{padding:16px;text-align:center;background:#151c26;position:sticky;top:0;z-index:5}
+    nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+    section{max-width:1100px;margin:auto;padding:48px 18px}
+    h2{text-align:center;margin:0 0 26px;font-size:30px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .gallery img{width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid #ffffff22}
+    .links{text-align:center}.links a{display:inline-block;margin:8px;padding:12px 18px;background:#243244;color:white;border-radius:24px;text-decoration:none}
+    footer{text-align:center;padding:22px;background:#151c26;color:#cbd5e1}
+  </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">EJAZ UL HAQ DAR</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#social">Social Media</a>
-<a href="#gallery">Gallery</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-<img src="Pic7.jpg" alt="Ejaz Ul Haq Dar">
-<div class="hero-content">
-<p class="gold">WELCOME TO MY OFFICIAL WEBSITE</p>
-<h1>Hello, I'm <span class="gold">Ejaz Ul Haq Dar</span></h1>
-<p>Welcome to my personal website. Explore my profile, discover my journey and connect with me through social media.</p>
-<a href="#about" class="btn">About Me</a>
-<a href="#social" class="btn">Connect With Me</a>
-</div>
-</section>
-
-<section id="about">
-<div class="section-title">
-<h2>About Me</h2>
-<p>Get to know me</p>
-</div>
-<div class="card">
-<h2 class="gold">Ejaz Ul Haq Dar</h2>
-<p>Welcome to my official personal website. This is my digital space where I share my profile, photographs, interests and personal updates. Thank you for visiting!</p>
-</div>
-</section>
-
-<section id="social">
-<div class="section-title">
-<h2>Connect With Me</h2>
-<p>Follow me on social media</p>
-</div>
-<div class="socials">
-<a class="social" href="https://www.tiktok.com/@fojiboy512?_r=1&amp;_t=ZS-9CFRjXZGJ1j" target="_blank" rel="noopener">♪ TikTok</a>
-
-<a class="social" href="https://www.facebook.com/share/1Fw2aknxDk/" target="_blank" rel="noopener">f Facebook Account 1</a>
-
-<a class="social" href="https://www.facebook.com/share/1CVXGc4Urg/" target="_blank" rel="noopener">f Facebook Account 2</a>
-
-<a class="social" href="https://wa.me/923411699901" target="_blank" rel="noopener">WhatsApp</a>
-</div>
-</section>
-
-<section class="gallery" id="gallery">
-<div class="section-title">
-<h2>My Gallery</h2>
-<p>My Personal Photographs</p>
-</div>
-<img src="Pic7.jpg" alt="Ejaz Ul Haq Dar Gallery Photo">
-</section>
-
-<section id="contact">
-<div class="section-title">
-<h2>Contact Me</h2>
-<p>Stay connected</p>
-</div>
-<div class="card">
-<p>Thank you for visiting my website. You are welcome to connect with me through my social media accounts.</p>
-<a class="btn" href="https://wa.me/923411699901" target="_blank" rel="noopener">Message on WhatsApp</a>
-</div>
-</section>
-
-</main>
-
-<footer>
-<p>© 2026 <span class="gold">Ejaz Ul Haq Dar</span>. All Rights Reserved.</p>
-</footer>
-
+  <header class="hero" id="home">
+    <div class="slides">
+      <img src="images/army-left.jpg" alt="Ejaz portrait one">
+      <img src="images/army-center.jpg" alt="Ejaz portrait two">
+      <img src="images/army-right.jpg" alt="Ejaz portrait three">
+    </div>
+    <div class="shade"></div>
+    <div class="intro">
+      <img class="profile" src="images/profile-suit.jpg" alt="Ejaz Ul Haq profile photo">
+      <h1>EJAZ UL HAQ</h1>
+      <p>Welcome to my personal website</p>
+    </div>
+  </header>
+  <nav><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#social">Social Media</a></nav>
+  <section id="gallery">
+    <h2>My Photo Gallery</h2>
+    <div class="gallery">
+      <img src="images/army-left.jpg" alt="Army portrait">
+      <img src="images/army-center.jpg" alt="Army portrait">
+      <img src="images/army-right.jpg" alt="Army portrait">
+      <img src="images/profile-suit.jpg" alt="Formal profile portrait">
+    </div>
+  </section>
+  <section id="social" class="links">
+    <h2>Connect With Me</h2>
+    <a href="https://www.tiktok.com/@fojiboy512" target="_blank" rel="noopener">TikTok</a>
+  </section>
+  <footer>© 2026 EJAZ UL HAQ</footer>
 </body>
 </html>
