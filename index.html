@@ -38,6 +38,290 @@
   </style>
 </head>
 <body>
+  
+/* PREMIUM PHOTO & FOLDER MANAGER */
+
+let managerDB;
+
+function openManagerDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open("EjazPhotoManager",1);
+
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   db.createObjectStore("photos",{keyPath:"id",autoIncrement:true});
+   db.createObjectStore("folders",{keyPath:"name"});
+  };
+
+  request.onsuccess=()=>{
+   managerDB=request.result;
+   resolve(managerDB);
+  };
+
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function dbStore(store,mode="readonly"){
+ return managerDB.transaction(store,mode).objectStore(store);
+}
+
+function getAll(store){
+ return new Promise((resolve,reject)=>{
+  const request=dbStore(store).getAll();
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function saveRecord(store,data){
+ return new Promise((resolve,reject)=>{
+  const request=dbStore(store,"readwrite").put(data);
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function deleteRecord(store,id){
+ return new Promise((resolve,reject)=>{
+  const request=dbStore(store,"readwrite").delete(id);
+  request.onsuccess=resolve;
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+async function openPhotoManager(){
+ closeMenu();
+ $("photoManager").style.display="block";
+ $("photoManager").scrollIntoView({behavior:"smooth"});
+ await managerDBReady;
+ await displayFolders();
+ await displayUploadedPhotos();
+}
+
+function closePhotoManager(){
+ $("photoManager").style.display="none";
+}
+
+async function createFolder(){
+ const name=$("newFolder").value.trim();
+
+ if(!name){
+  alert("Please enter a folder name.");
+  return;
+ }
+
+ await managerDBReady;
+
+ const folders=await getAll("folders");
+
+ if(folders.some(f=>f.name.toLowerCase()===name.toLowerCase())){
+  alert("Folder already exists.");
+  return;
+ }
+
+ await saveRecord("folders",{name});
+ $("newFolder").value="";
+
+ await displayFolders();
+ await updateFolderOptions();
+
+ alert("Folder created successfully!");
+}
+
+async function uploadPhotos(){
+ await managerDBReady;
+
+ const files=Array.from($("photoUpload").files);
+ const folder=$("uploadFolder").value;
+
+ if(!files.length){
+  alert("Please select pictures first.");
+  return;
+ }
+
+ for(const file of files){
+  if(!file.type.startsWith("image/"))continue;
+
+  await saveRecord("photos",{
+   title:file.name.replace(/\.[^/.]+$/,""),
+   folder,
+   blob:file,
+   type:file.type
+  });
+ }
+
+ $("photoUpload").value="";
+
+ await loadManagerPhotos();
+ alert("Photos saved in this browser!");
+}
+
+let managerPhotoURLs=[];
+
+async function loadManagerPhotos(){
+ managerPhotoURLs.forEach(url=>URL.revokeObjectURL(url));
+ managerPhotoURLs=[];
+
+ const saved=await getAll("photos");
+
+ saved.forEach(p=>{
+  const src=URL.createObjectURL(p.blob);
+  managerPhotoURLs.push(src);
+
+  const existing=photos.find(x=>x.managerId===p.id);
+
+  if(existing){
+   existing.src=src;
+   existing.title=p.title;
+   existing.cat=p.folder;
+  }else{
+   photos.push({
+    src,
+    title:p.title,
+    cat:p.folder,
+    managerId:p.id
+   });
+  }
+ });
+
+ renderGallery();
+ await displayUploadedPhotos();
+}
+
+async function displayFolders(){
+ const folders=await getAll("folders");
+ const list=$("folderList");
+ list.innerHTML="";
+
+ folders.forEach(folder=>{
+  const row=document.createElement("div");
+  row.style.cssText="padding:12px;border-bottom:1px solid #8885;display:flex;justify-content:space-between;gap:8px;align-items:center";
+
+  const name=document.createElement("strong");
+  name.textContent="📁 "+folder.name;
+
+  const actions=document.createElement("div");
+
+  const rename=document.createElement("button");
+  rename.textContent="Rename";
+  rename.className="small-btn";
+  rename.onclick=()=>renameFolder(folder.name);
+
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="small-btn";
+  del.onclick=()=>deleteFolder(folder.name);
+
+  actions.append(rename,del);
+  row.append(name,actions);
+  list.append(row);
+ });
+}
+
+async function updateFolderOptions(){
+ const folders=await getAll("folders");
+ const select=$("uploadFolder");
+ select.innerHTML="";
+
+ folders.forEach(f=>{
+  const option=document.createElement("option");
+  option.value=f.name;
+  option.textContent=f.name;
+  select.append(option);
+ });
+
+ if(!folders.length){
+  ["Personal","Army","Memories","Other"].forEach(name=>{
+   const option=document.createElement("option");
+   option.value=name;
+   option.textContent=name;
+   select.append(option);
+  });
+ }
+}
+
+async function renameFolder(oldName){
+ const newName=prompt("Enter new folder name:",oldName);
+ if(!newName || !newName.trim())return;
+
+ const name=newName.trim();
+ const folders=await getAll("folders");
+
+ if(folders.some(f=>f.name.toLowerCase()===name.toLowerCase() && f.name!==oldName)){
+  alert("Folder already exists.");
+  return;
+ }
+
+ await saveRecord("folders",{name});
+ await deleteRecord("folders",oldName);
+
+ const saved=await getAll("photos");
+
+ for(const p of saved){
+  if(p.folder===oldName){
+   p.folder=name;
+   await saveRecord("photos",p);
+  }
+ }
+
+ await loadManagerPhotos();
+ await displayFolders();
+ await updateFolderOptions();
+}
+
+async function deleteFolder(name){
+ if(!confirm("Delete this folder and its uploaded photos?"))return;
+
+ const saved=await getAll("photos");
+
+ for(const p of saved){
+  if(p.folder===name){
+   await deleteRecord("photos",p.id);
+  }
+ }
+
+ await deleteRecord("folders",name);
+ await loadManagerPhotos();
+ await displayFolders();
+ await updateFolderOptions();
+}
+
+async function displayUploadedPhotos(){
+ const saved=await getAll("photos");
+ const list=$("uploadedList");
+ list.innerHTML="";
+
+ saved.forEach(p=>{
+  const row=document.createElement("div");
+  row.style.cssText="padding:12px;border-bottom:1px solid #8885;display:flex;justify-content:space-between;gap:8px";
+
+  const title=document.createElement("span");
+  title.textContent=p.title+" ("+p.folder+")";
+
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="small-btn";
+
+  del.onclick=async()=>{
+   if(!confirm("Delete this photo?"))return;
+   await deleteRecord("photos",p.id);
+   await loadManagerPhotos();
+  };
+
+  row.append(title,del);
+  list.append(row);
+ });
+}
+
+const managerDBReady=openManagerDB().then(async()=>{
+ await loadManagerPhotos();
+ await updateFolderOptions();
+}).catch(error=>{
+ console.error(error);
+ alert("Photo storage could not be opened.");
+});
+
   <header class="hero" id="home">
     <div class="slides">
       <img src="army-left.jpg" alt="Ejaz portrait one">
