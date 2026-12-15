@@ -1,106 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ejazulhaq Dar — personal profile and photo gallery.">
-<meta name="theme-color" content="#101827">
-<title>Ejazulhaq Dar | Official Profile</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejaz Ul Haq Dar - Official</title>
 <style>
-:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e7ebf2;--accent:#2463eb;--shadow:0 16px 45px #14213b18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;transition:background .2s,color .2s}
-body.dark{--bg:#0b1220;--panel:#141e30;--ink:#f2f5fb;--muted:#aab6c9;--line:#29364b;--shadow:0 16px 45px #0005}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1080px)/2));background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:4}
-.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}
-.menu-wrap{position:relative}.dots{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);font-size:24px;line-height:1}
-.menu{display:none;position:absolute;right:0;top:50px;width:190px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.menu.show{display:block}.menu a,.menu button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:transparent;color:var(--ink);border-radius:9px}.menu a:hover,.menu button:hover{background:var(--bg)}
-.hero{height:340px;position:relative;background:#1c355a;overflow:visible}
-.cover{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;cursor:zoom-in}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07132610 30%,#071326a8 100%);pointer-events:none}
-.profile-card{max-width:1000px;margin:-88px auto 0;padding:0 24px;position:relative;z-index:2;display:flex;align-items:end;gap:22px}
-.avatar{width:164px;height:164px;object-fit:cover;border-radius:50%;border:6px solid var(--panel);box-shadow:var(--shadow);background:var(--panel);cursor:zoom-in}
-.identity{padding-bottom:12px;color:var(--ink)}.identity h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.identity p{margin:0;color:var(--muted)}
-main{max-width:1000px;margin:26px auto 70px;padding:0 24px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
-.panel h2{margin:0 0 9px;font-size:20px}.about{color:var(--muted);line-height:1.7;margin:0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tile{margin:0;border-radius:15px;overflow:hidden;background:var(--bg);border:1px solid var(--line);cursor:zoom-in}
-.tile img{width:100%;height:280px;display:block;object-fit:cover;transition:transform .25s}.tile:hover img{transform:scale(1.035)}
-.tile figcaption{padding:10px 12px;color:var(--muted);font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:12px}.action.primary{background:var(--accent);border-color:var(--accent);color:white}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
-.viewer{position:fixed;inset:0;background:#030712f2;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.viewer.open{display:flex}
-.viewer-inner{width:min(100%,1100px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.viewer img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;transition:transform .15s;cursor:zoom-in}
-.viewer-caption{color:#fff;margin:12px 0 8px}.viewer-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.viewer-tools button,.viewer-close{color:#fff;background:#ffffff20;border:1px solid #ffffff55;border-radius:10px;padding:9px 13px}
-.viewer-close{position:absolute;right:0;top:0;font-size:24px;padding:4px 13px}
-@media(max-width:650px){.hero{height:255px}.profile-card{margin-top:-66px;align-items:center;gap:14px;padding:0 16px}.avatar{width:126px;height:126px;border-width:5px}.identity{padding:0}.identity h1{font-size:23px}.identity p{font-size:13px}main{padding:0 14px;margin-top:22px}.panel{padding:17px}.gallery{grid-template-columns:1fr}.tile img{height:290px}}
-</style>
-</head>
-<body>
-<nav class="topbar">
-  <a class="brand" href="#home">EJAZULHAQ<span>.</span></a>
-  <div class="menu-wrap">
-    <button class="dots" id="menuBtn" aria-label="Open menu" aria-expanded="false">⋮</button>
-    <div class="menu" id="menu">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#gallery">Photo Gallery</a>
-      <button id="themeBtn">Switch to dark mode</button>
-    </div>
-  </div>
-</nav>
-<header id="home">
-  <div class="hero"><img class="cover zoomable" src="images/cover.png" alt="Mountain background photo"></div>
-  <div class="profile-card">
-    <img class="avatar zoomable" src="images/profile.png" alt="Ejazulhaq Dar profile picture">
-    <div class="identity"><h1>Ejazulhaq Dar</h1><p>Personal Profile</p></div>
-  </div>
-</header>
-<main>
-  <section class="panel" id="about">
-    <h2>About Me</h2>
-    <p class="about">Welcome to my personal website. This is my profile and photo gallery. Explore the pictures below — tap any photo to open it in full screen and zoom in or out.</p>
-  </section>
-  <section class="panel" id="gallery">
-    <div class="section-head"><h2>My Photo Gallery</h2><span style="color:var(--muted);font-size:13px">2 photos</span></div>
-    <div class="gallery">
-      <figure class="tile zoomable" data-caption="Profile Picture"><img src="images/profile.png" alt="Profile picture"><figcaption>Profile Picture</figcaption></figure>
-      <figure class="tile zoomable" data-caption="Kashmir Background"><img src="images/cover.png" alt="Mountain background photo"><figcaption>Kashmir Background</figcaption></figure>
-    </div>
-  </section>
-  <section class="panel" id="contact">
-    <h2>Quick Links</h2>
-    <div class="actions"><a class="action primary" href="#home">Home</a><a class="action" href="#about">About Me</a><a class="action" href="#gallery">My Photos</a></div>
-  </section>
-</main>
-<footer>© <span id="year"></span> Ejazulhaq Dar. All rights reserved.</footer>
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
- <div class="viewer-inner">
-  <button class="viewer-close" id="closeViewer" aria-label="Close">×</button>
-  <img id="viewerImg" alt="Expanded photo">
-  <div class="viewer-caption" id="viewerCaption"></div>
-  <div class="viewer-tools"><button id="zoomOut">− Zoom out</button><button id="zoomIn">＋ Zoom in</button><button id="zoomReset">Reset</button><button id="prev">← Previous</button><button id="next">Next →</button></div>
- </div>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-$('year').textContent=new Date().getFullYear();
-$('menuBtn').addEventListener('click',()=>{$('menu').classList.toggle('show');$('menuBtn').setAttribute('aria-expanded',$('menu').classList.contains('show'))});
-document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').classList.remove('show')});
-$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'Switch to light mode':'Switch to dark mode'};
-const items=[...document.querySelectorAll('.zoomable')];let current=0,scale=1;
-function show(i){current=(i+items.length)%items.length;const el=items[current],img=el.matches('img')?el:el.querySelector('img');$('viewerImg').src=img.src;$('viewerImg').alt=img.alt;$('viewerCaption').textContent=el.dataset.caption||img.alt;scale=1;applyScale();$('viewer').classList.add('open')}
-function applyScale(){$('viewerImg').style.transform=`scale(${scale})`}
-items.forEach((el,i)=>el.addEventListener('click',()=>show(i)));
-$('closeViewer').onclick=()=>$('viewer').classList.remove('open');
-$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))$('viewer').classList.remove('open')});
-$('zoomIn').onclick=()=>{scale=Math.min(4,scale+.25);applyScale()};
-$('zoomOut').onclick=()=>{scale=Math.max(.5,scale-.25);applyScale()};
-$('zoomReset').onclick=()=>{scale=1;applyScale()};
-$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
-document.addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;if(e.key==='Escape')$('viewer').classList.remove('open');if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
-</script>
-</body></html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:white}
+.cover{position:relative;height:280px;background:url('pic1.jpg') center/cover}
+.cover::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.35)}
+.topbar{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:space-between;padding:0 15px;z-index:10}
+.logo{font-weight:bold;font-size:20px;color:white}
+.dots{position:relative}
+.dots-btn{background:rgba(0,0,0,0.6);color:white;border:none;font-size:24px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.dots-menu{display:none;position:absolute;right:0;top:45px;background:white;color:black;width:190px;border-radius:12px;overflow:hidden}
+.dots-menu button{width:100%;padding:12px;text-align:left;border:none;background:white;cursor:pointer;font-size:15px}
+.profile{position:relative;text-align:center;margin-top:-80px;z-index:5}
+.profile img{width:155px;height:155px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:white}
+.profile h1{margin-top:10px;font-size:28px}
+.profile p{color:#00d4ff}
+.btns{display:flex;justify-content:center;gap:10px;margin:15px}
+.btn{padding:11px 20px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
+.follow{background:#00d4ff;color:black}
+.msg{background:white;color:black}
+section{max-width:900px;margin:auto;padding:20px}
+h2{color:#00d4ff;margin-bottom:12px}
+.about{background:#1a1a1a;padding:18px;border-radius:15px;line-height:1.7}
+.links{display:grid;gap:12px}
+.link-card{background:#1a1a1a;padding:15px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:white}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:12px;cursor:pointer}
+.contact{text-align:center;background:#16213e;padding:20px;border-radius:15px}
+.contact a{color:#00d4ff;text-decoration:none;font-weight:bold}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;
