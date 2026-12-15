@@ -1,482 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EJAZ UL HAQ | Personal Website</title>
-  <meta name="description" content="Official personal website of Ejaz Ul Haq.">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,sans-serif;background:#0d1117;color:#fff}
-    .hero{min-height:78vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-    .slides,.shade{position:absolute;inset:0}
-    .slides img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 18s infinite}
-    .slides img:nth-child(1){animation-delay:0s}
-    .slides img:nth-child(2){animation-delay:6s}
-    .slides img:nth-child(3){animation-delay:12s}
-    
-<div class="side-heading">PHOTO MANAGER</div>
-<button class="side-link" onclick="openPhotoManager()">📁 Create / Manage Folders</button>
-<button class="side-link" onclick="document.getElementById('photoUpload').click()">📤 Upload Photos</button>
-    
-    @keyframes show{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
-    .shade{background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.35))}
-    .intro{position:relative;z-index:2;padding:32px 18px}
-    .profile{width:150px;height:150px;object-fit:cover;object-position:center 20%;border-radius:50%;border:5px solid white;box-shadow:0 8px 30px #0008}
-    h1{font-size:clamp(30px,6vw,54px);margin:18px 0 8px;letter-spacing:2px}
-    .intro p{font-size:18px;margin:0}
-    nav{padding:16px;text-align:center;background:#151c26;position:sticky;top:0;z-index:5}
-    nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
-    section{max-width:1100px;margin:auto;padding:48px 18px}
-    h2{text-align:center;margin:0 0 26px;font-size:30px}
-    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-    .gallery img{width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid #ffffff22}
-    .links{text-align:center}
-    .links a{display:inline-block;margin:8px;padding:12px 18px;background:#243244;color:white;border-radius:24px;text-decoration:none}
-    .links a:hover{background:#36516f}
-    footer{text-align:center;padding:22px;background:#151c26;color:#cbd5e1}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Official personal website and photo gallery of Ejazulhaq Dar.">
+<meta name="theme-color" content="#101827">
+<title>Ejazulhaq Dar | Personal Website</title>
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--text:#182235;--muted:#68758a;--accent:#2563eb;--line:#e5eaf2;--shadow:0 14px 40px #15213b12}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+body.dark{--bg:#0c1220;--surface:#151f31;--text:#edf3ff;--muted:#a7b4c8;--line:#2a3850;--shadow:0 14px 40px #0005}
+header{background:linear-gradient(130deg,#101827,#1d3b68 65%,#2563eb);color:white;padding:48px 20px 42px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:6px 13px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+header h1{font-size:clamp(30px,6vw,52px);margin:15px 0 8px}header p{margin:0;color:#dce8ff}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+input,select,button{font:inherit}input[type=search],select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px}
+input[type=search]{flex:1;min-width:180px}
+.btn{border:0;border-radius:12px;padding:11px 15px;min-height:44px;background:var(--accent);color:white;cursor:pointer;font-weight:650}
+.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.07)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.intro h2{margin:0 0 6px;font-size:21px}.intro p{margin:0;color:var(--muted);line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.photo{position:relative;overflow:hidden;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;min-height:190px}
+.photo img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .3s}
+.photo:hover img{transform:scale(1.045)}.photo .caption{padding:11px 13px;font-size:14px;color:var(--text)}
+.photo .remove{position:absolute;top:9px;right:9px;border:0;border-radius:50%;width:34px;height:34px;background:#111c;color:#fff;cursor:pointer;font-size:18px}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.modal{position:fixed;inset:0;background:#050914ed;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.viewer{width:min(100%,1050px);height:min(90vh,800px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.viewer img{max-width:100%;max-height:calc(90vh - 85px);object-fit:contain;transition:transform .15s;transform-origin:center}
+.viewer .caption{color:white;margin-top:12px}.viewer-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.viewer-controls button,.close{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:10px;padding:9px 13px;cursor:pointer}
+.close{position:absolute;right:0;top:0;font-size:22px}
+.settings{display:none;background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:15px;margin:0 0 18px;box-shadow:var(--shadow)}
+.settings.open{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.settings label{font-size:14px;color:var(--muted)}
+.settings select{display:block;margin-top:5px}
+@media(max-width:560px){header{padding:35px 15px}.photo img{height:205px}.wrap{padding:18px 12px 45px}}
+</style>
 </head>
 <body>
-  <script>
-  /* PREMIUM PHOTO & FOLDER MANAGER */
-
-let managerDB;
-
-function openManagerDB(){
- return new Promise((resolve,reject)=>{
-  const request=indexedDB.open("EjazPhotoManager",1);
-
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   db.createObjectStore("photos",{keyPath:"id",autoIncrement:true});
-   db.createObjectStore("folders",{keyPath:"name"});
-  };
-
-  request.onsuccess=()=>{
-   managerDB=request.result;
-   resolve(managerDB);
-  };
-
-  request.onerror=()=>reject(request.error);
- });
-}
-
-function dbStore(store,mode="readonly"){
- return managerDB.transaction(store,mode).objectStore(store);
-}
-
-function getAll(store){
- return new Promise((resolve,reject)=>{
-  const request=dbStore(store).getAll();
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
- });
-}
-
-function saveRecord(store,data){
- return new Promise((resolve,reject)=>{
-  const request=dbStore(store,"readwrite").put(data);
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
- });
-}
-
-function deleteRecord(store,id){
- return new Promise((resolve,reject)=>{
-  const request=dbStore(store,"readwrite").delete(id);
-  request.onsuccess=resolve;
-  request.onerror=()=>reject(request.error);
- });
-}
-
-async function openPhotoManager(){
- closeMenu();
- $("photoManager").style.display="block";
- $("photoManager").scrollIntoView({behavior:"smooth"});
- await managerDBReady;
- await displayFolders();
- await displayUploadedPhotos();
-}
-
-function closePhotoManager(){
- $("photoManager").style.display="none";
-}
-
-async function createFolder(){
- const name=$("newFolder").value.trim();
-
- if(!name){
-  alert("Please enter a folder name.");
-  return;
- }
-
- await managerDBReady;
-
- const folders=await getAll("folders");
-
- if(folders.some(f=>f.name.toLowerCase()===name.toLowerCase())){
-  alert("Folder already exists.");
-  return;
- }
-
- await saveRecord("folders",{name});
- $("newFolder").value="";
-
- await displayFolders();
- await updateFolderOptions();
-
- alert("Folder created successfully!");
-}
-
-async function uploadPhotos(){
- await managerDBReady;
-
- const files=Array.from($("photoUpload").files);
- const folder=$("uploadFolder").value;
-
- if(!files.length){
-  alert("Please select pictures first.");
-  return;
- }
-
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;
-
-  await saveRecord("photos",{
-   title:file.name.replace(/\.[^/.]+$/,""),
-   folder,
-   blob:file,
-   type:file.type
-  });
- }
-
- $("photoUpload").value="";
-
- await loadManagerPhotos();
- alert("Photos saved in this browser!");
-}
-
-let managerPhotoURLs=[];
-
-async function loadManagerPhotos(){
- managerPhotoURLs.forEach(url=>URL.revokeObjectURL(url));
- managerPhotoURLs=[];
-
- const saved=await getAll("photos");
-
- saved.forEach(p=>{
-  const src=URL.createObjectURL(p.blob);
-  managerPhotoURLs.push(src);
-
-  const existing=photos.find(x=>x.managerId===p.id);
-
-  if(existing){
-   existing.src=src;
-   existing.title=p.title;
-   existing.cat=p.folder;
-  }else{
-   photos.push({
-    src,
-    title:p.title,
-    cat:p.folder,
-    managerId:p.id
-   });
-  }
- });
-
- renderGallery();
- await displayUploadedPhotos();
-}
-
-async function displayFolders(){
- const folders=await getAll("folders");
- const list=$("folderList");
- list.innerHTML="";
-
- folders.forEach(folder=>{
-  const row=document.createElement("div");
-  row.style.cssText="padding:12px;border-bottom:1px solid #8885;display:flex;justify-content:space-between;gap:8px;align-items:center";
-
-  const name=document.createElement("strong");
-  name.textContent="📁 "+folder.name;
-
-  const actions=document.createElement("div");
-
-  const rename=document.createElement("button");
-  rename.textContent="Rename";
-  rename.className="small-btn";
-  rename.onclick=()=>renameFolder(folder.name);
-
-  const del=document.createElement("button");
-  del.textContent="Delete";
-  del.className="small-btn";
-  del.onclick=()=>deleteFolder(folder.name);
-
-  actions.append(rename,del);
-  row.append(name,actions);
-  list.append(row);
- });
-}
-
-async function updateFolderOptions(){
- const folders=await getAll("folders");
- const select=$("uploadFolder");
- select.innerHTML="";
-
- folders.forEach(f=>{
-  const option=document.createElement("option");
-  option.value=f.name;
-  option.textContent=f.name;
-  select.append(option);
- });
-
- if(!folders.length){
-  ["Personal","Army","Memories","Other"].forEach(name=>{
-   const option=document.createElement("option");
-   option.value=name;
-   option.textContent=name;
-   select.append(option);
-  });
- }
-}
-
-async function renameFolder(oldName){
- const newName=prompt("Enter new folder name:",oldName);
- if(!newName || !newName.trim())return;
-
- const name=newName.trim();
- const folders=await getAll("folders");
-
- if(folders.some(f=>f.name.toLowerCase()===name.toLowerCase() && f.name!==oldName)){
-  alert("Folder already exists.");
-  return;
- }
-
- await saveRecord("folders",{name});
- await deleteRecord("folders",oldName);
-
- const saved=await getAll("photos");
-
- for(const p of saved){
-  if(p.folder===oldName){
-   p.folder=name;
-   await saveRecord("photos",p);
-  }
- }
-
- await loadManagerPhotos();
- await displayFolders();
- await updateFolderOptions();
-}
-
-async function deleteFolder(name){
- if(!confirm("Delete this folder and its uploaded photos?"))return;
-
- const saved=await getAll("photos");
-
- for(const p of saved){
-  if(p.folder===name){
-   await deleteRecord("photos",p.id);
-  }
- }
-
- await deleteRecord("folders",name);
- await loadManagerPhotos();
- await displayFolders();
- await updateFolderOptions();
-}
-
-async function displayUploadedPhotos(){
- const saved=await getAll("photos");
- const list=$("uploadedList");
- list.innerHTML="";
-
- saved.forEach(p=>{
-  const row=document.createElement("div");
-  row.style.cssText="padding:12px;border-bottom:1px solid #8885;display:flex;justify-content:space-between;gap:8px";
-
-  const title=document.createElement("span");
-  title.textContent=p.title+" ("+p.folder+")";
-
-  const del=document.createElement("button");
-  del.textContent="Delete";
-  del.className="small-btn";
-
-  del.onclick=async()=>{
-   if(!confirm("Delete this photo?"))return;
-   await deleteRecord("photos",p.id);
-   await loadManagerPhotos();
-  };
-
-  row.append(title,del);
-  list.append(row);
- });
-}
-
-const managerDBReady=openManagerDB().then(async()=>{
- await loadManagerPhotos();
- await updateFolderOptions();
-}).catch(error=>{
- console.error(error);
- alert("Photo storage could not be opened>/(script)<
-  <header class="hero" id="home">
-    <div class="slides">
-      <img src="army-left.jpg" alt="Ejaz portrait one">
-      <img src="army-center.jpg" alt="Ejaz portrait two">
-      <img src="army-right.jpg" alt="Ejaz portrait three">
-    </div>
-    <div class="shade"></div>
-    <div class="intro">
-      <img class="profile" src="profile-suit.jpg" alt="Ejaz Ul Haq profile photo">
-      <h1>EJAZ UL HAQ</h1>
-      <p>Welcome to my website</p>
-    </div>
-  </header>
-  <nav><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#social">Social Media</a></nav>
-  <section id="gallery">
-    <h2>My Photo Gallery</h2>
-    <div class="gallery">
-      <img src="army-left.jpg" alt="Army portrait">
-      <img src="army-center.jpg" alt="Army portrait">
-      <img src="army-right.jpg" alt="Army portrait">
-      <img src="profile-suit.jpg" alt="Formal profile portrait">
-    </div>
+<header>
+  <span class="tag">Personal Website</span>
+  <h1>Ejazulhaq Dar</h1>
+  <p>Welcome to my personal website and photo gallery</p>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h2>Welcome</h2>
+    <p>Explore my photo gallery. Tap any picture to view it, zoom in or out, and enjoy the gallery on your phone or computer.</p>
   </section>
-  <section id="social" class="links">
-    <h2>Connect With Me</h2>
-    <a href="https://www.tiktok.com/@fojiboy512?_r=1&amp;_t=ZS-9CFRjXZGJ1j" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://www.facebook.com/share/1Fw2aknxDk/" target="_blank" rel="noopener">Facebook 1</a>
-    <a href="https://www.facebook.com/share/1CVXGc4Urg/" target="_blank" rel="noopener">Facebook 2</a>
-    <a href="https://wa.me/923411699901?s=t" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search photos..." aria-label="Search photos">
+    <button class="btn" id="uploadBtn">＋ Add Photos</button>
+    <input id="fileInput" type="file" accept="image/*" multiple hidden>
+    <button class="btn secondary" id="settingsBtn">⚙ Settings</button>
+    <button class="btn secondary" id="themeBtn">☾ Dark mode</button>
+  </div>
+  <section class="settings" id="settings" aria-label="Gallery settings">
+    <label>Gallery layout<select id="layout"><option value="grid">Grid</option><option value="large">Large pictures</option><option value="compact">Compact</option></select></label>
+    <label>Image order<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name A–Z</option></select></label>
+    <label><input type="checkbox" id="captions" checked> Show captions</label>
   </section>
-  
-<section id="photoManager" class="container section" style="display:none">
-  <div class="section-head">
-    <small>ADMIN PHOTO CONTROL</small>
-    <h2>Photo <span class="gold">Manager</span></h2>
-    <p>Create folders and organize your photos.</p>
+  <section class="gallery" id="gallery" aria-label="Photo gallery">
+    <div class="empty">Your gallery is ready. Select <b>Add Photos</b> to choose pictures from your device.</div>
+  </section>
+  <footer>© <span id="year"></span> Ejazulhaq Dar · Personal Website</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="viewer">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <img id="largeImage" alt="Selected photo">
+    <div class="caption" id="largeCaption"></div>
+    <div class="viewer-controls">
+      <button id="minus" aria-label="Zoom out">− Zoom out</button>
+      <button id="plus" aria-label="Zoom in">＋ Zoom in</button>
+      <button id="reset">Reset zoom</button>
+      <button id="prev">← Previous</button>
+      <button id="next">Next →</button>
+    </div>
   </div>
-
-  <div class="about-card">
-    <h3 class="gold">Create New Folder</h3>
-    <input id="newFolder" placeholder="Enter folder name">
-    <button class="btn" onclick="createFolder()">+ Create Folder</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Upload Photos</h3>
-    <select id="uploadFolder" class="select">
-      <option value="Personal">Personal</option>
-      <option value="Army">Army</option>
-      <option value="Memories">Memories</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <input id="photoUpload" type="file"
-      accept="image/*" multiple
-      style="display:block;margin:18px auto">
-
-    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">My Folders</h3>
-    <div id="folderList"></div>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Uploaded Photos</h3>
-    <div id="uploadedList"></div>
-
-    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
-  </div>
-</section>
-  
-<section id="photoManager" class="container section" style="display:none">
-  <div class="section-head">
-    <small>ADMIN PHOTO CONTROL</small>
-    <h2>Photo <span class="gold">Manager</span></h2>
-    <p>Create folders and organize your photos.</p>
-  </div>
-
-  <div class="about-card">
-    <h3 class="gold">Create New Folder</h3>
-    <input id="newFolder" placeholder="Enter folder name">
-    <button class="btn" onclick="createFolder()">+ Create Folder</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Upload Photos</h3>
-    <select id="uploadFolder" class="select">
-      <option value="Personal">Personal</option>
-      <option value="Army">Army</option>
-      <option value="Memories">Memories</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <input id="photoUpload" type="file"
-      accept="image/*" multiple
-      style="display:block;margin:18px auto">
-
-    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">My Folders</h3>
-    <div id="folderList"></div>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Uploaded Photos</h3>
-    <div id="uploadedList"></div>
-
-    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
-  </div>
-</section>
-  
-<section id="photoManager" class="container section" style="display:none">
-  <div class="section-head">
-    <small>ADMIN PHOTO CONTROL</small>
-    <h2>Photo <span class="gold">Manager</span></h2>
-    <p>Create folders and organize your photos.</p>
-  </div>
-
-  <div class="about-card">
-    <h3 class="gold">Create New Folder</h3>
-    <input id="newFolder" placeholder="Enter folder name">
-    <button class="btn" onclick="createFolder()">+ Create Folder</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Upload Photos</h3>
-    <select id="uploadFolder" class="select">
-      <option value="Personal">Personal</option>
-      <option value="Army">Army</option>
-      <option value="Memories">Memories</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <input id="photoUpload" type="file"
-      accept="image/*" multiple
-      style="display:block;margin:18px auto">
-
-    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">My Folders</h3>
-    <div id="folderList"></div>
-
-    <hr style="margin:25px 0;opacity:.2">
-
-    <h3 class="gold">Uploaded Photos</h3>
-    <div id="uploadedList"></div>
-
-    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
-  </div>
-</section>
-
- <footer>© 2026 EJAZ UL HAQ All right reserved</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let photos=[],active=0,zoom=1;
+$('year').textContent=new Date().getFullYear();
+$('uploadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{
+  [...e.target.files].forEach(file=>{
+    if(!file.type.startsWith('image/'))return;
+    const url=URL.createObjectURL(file);
+    photos.push({name:file.name.replace(/\.[^.]+$/,''),url,added:Date.now()+Math.random()});
+  });
+  e.target.value='';render();
+};
+function render(){
+  const q=$('search').value.toLowerCase();
+  let list=photos.filter(p=>p.name.toLowerCase().includes(q));
+  const sort=$('sort').value;
+  list.sort((a,b)=>sort==='old'?a.added-b.added:sort==='az'?a.name.localeCompare(b.name):b.added-a.added);
+  const gallery=$('gallery');gallery.innerHTML='';
+  const layout=$('layout').value;
+  gallery.style.gridTemplateColumns=layout==='large'?'repeat(auto-fill,minmax(300px,1fr))':layout==='compact'?'repeat(auto-fill,minmax(145px,1fr))':'repeat(auto-fill,minmax(210px,1fr))';
+  if(!list.length){gallery.innerHTML='<div class="empty">'+(photos.length?'No photos match your search.':'Your gallery is ready. Select <b>Add Photos</b> to choose pictures from your device.')+'</div>';return}
+  list.forEach(p=>{
+    const index=photos.indexOf(p),card=document.createElement('article');card.className='photo';
+    const img=document.createElement('img');img.src=p.url;img.alt=p.name;img.loading='lazy';
+    const cap=document.createElement('div');cap.className='caption';cap.textContent=p.name;cap.hidden=!$('captions').checked;
+    const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Remove photo';del.setAttribute('aria-label','Remove '+p.name);
+    del.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(photos[index].url);photos.splice(index,1);render()};
+    card.append(img,cap,del);card.onclick=()=>openViewer(index);gallery.append(card);
+  });
+}
+function openViewer(index){active=index;zoom=1;updateViewer();$('modal').classList.add('open')}
+function updateViewer(){if(!photos.length)return;const p=photos[active];$('largeImage').src=p.url;$('largeImage').style.transform=`scale(${zoom})`;$('largeCaption').textContent=p.name}
+function change(step){if(!photos.length)return;active=(active+step+photos.length)%photos.length;zoom=1;updateViewer()}
+$('close').onclick=()=>$('modal').classList.remove('open');
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
+$('plus').onclick=()=>{zoom=Math.min(zoom+.2,4);updateViewer()};
+$('minus').onclick=()=>{zoom=Math.max(zoom-.2,.5);updateViewer()};
+$('reset').onclick=()=>{zoom=1;updateViewer()};
+$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);
+document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('open'))return;if(e.key==='Escape')$('modal').classList.remove('open');if(e.key==='ArrowRight')change(1);if(e.key==='ArrowLeft')change(-1);if(e.key==='+')$('plus').click();if(e.key==='-')$('minus').click()});
+$('settingsBtn').onclick=()=>$('settings').classList.toggle('open');
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light mode':'☾ Dark mode'};
+$('search').oninput=render;$('sort').onchange=render;$('layout').onchange=render;$('captions').onchange=render;
+render();
+</script>
 </body>
 </html>
