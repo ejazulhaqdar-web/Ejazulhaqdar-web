@@ -1,133 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Official personal website and photo gallery of Ejazulhaq Dar.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ejazulhaq Dar — personal profile and photo gallery.">
 <meta name="theme-color" content="#101827">
-<title>Ejazulhaq Dar | Personal Website</title>
+<title>Ejazulhaq Dar | Official Profile</title>
 <style>
-:root{--bg:#f4f6fb;--surface:#fff;--text:#182235;--muted:#68758a;--accent:#2563eb;--line:#e5eaf2;--shadow:0 14px 40px #15213b12}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
-body.dark{--bg:#0c1220;--surface:#151f31;--text:#edf3ff;--muted:#a7b4c8;--line:#2a3850;--shadow:0 14px 40px #0005}
-header{background:linear-gradient(130deg,#101827,#1d3b68 65%,#2563eb);color:white;padding:48px 20px 42px;text-align:center}
-header .tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:6px 13px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-header h1{font-size:clamp(30px,6vw,52px);margin:15px 0 8px}header p{margin:0;color:#dce8ff}
-.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
-input,select,button{font:inherit}input[type=search],select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px}
-input[type=search]{flex:1;min-width:180px}
-.btn{border:0;border-radius:12px;padding:11px 15px;min-height:44px;background:var(--accent);color:white;cursor:pointer;font-weight:650}
-.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.07)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
-.intro{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
-.intro h2{margin:0 0 6px;font-size:21px}.intro p{margin:0;color:var(--muted);line-height:1.6}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.photo{position:relative;overflow:hidden;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;min-height:190px}
-.photo img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .3s}
-.photo:hover img{transform:scale(1.045)}.photo .caption{padding:11px 13px;font-size:14px;color:var(--text)}
-.photo .remove{position:absolute;top:9px;right:9px;border:0;border-radius:50%;width:34px;height:34px;background:#111c;color:#fff;cursor:pointer;font-size:18px}
-.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
-footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
-.modal{position:fixed;inset:0;background:#050914ed;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}.viewer{width:min(100%,1050px);height:min(90vh,800px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.viewer img{max-width:100%;max-height:calc(90vh - 85px);object-fit:contain;transition:transform .15s;transform-origin:center}
-.viewer .caption{color:white;margin-top:12px}.viewer-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.viewer-controls button,.close{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:10px;padding:9px 13px;cursor:pointer}
-.close{position:absolute;right:0;top:0;font-size:22px}
-.settings{display:none;background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:15px;margin:0 0 18px;box-shadow:var(--shadow)}
-.settings.open{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.settings label{font-size:14px;color:var(--muted)}
-.settings select{display:block;margin-top:5px}
-@media(max-width:560px){header{padding:35px 15px}.photo img{height:205px}.wrap{padding:18px 12px 45px}}
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e7ebf2;--accent:#2463eb;--shadow:0 16px 45px #14213b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;transition:background .2s,color .2s}
+body.dark{--bg:#0b1220;--panel:#141e30;--ink:#f2f5fb;--muted:#aab6c9;--line:#29364b;--shadow:0 16px 45px #0005}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1080px)/2));background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:4}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}
+.menu-wrap{position:relative}.dots{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);font-size:24px;line-height:1}
+.menu{display:none;position:absolute;right:0;top:50px;width:190px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.menu.show{display:block}.menu a,.menu button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:transparent;color:var(--ink);border-radius:9px}.menu a:hover,.menu button:hover{background:var(--bg)}
+.hero{height:340px;position:relative;background:#1c355a;overflow:visible}
+.cover{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;cursor:zoom-in}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07132610 30%,#071326a8 100%);pointer-events:none}
+.profile-card{max-width:1000px;margin:-88px auto 0;padding:0 24px;position:relative;z-index:2;display:flex;align-items:end;gap:22px}
+.avatar{width:164px;height:164px;object-fit:cover;border-radius:50%;border:6px solid var(--panel);box-shadow:var(--shadow);background:var(--panel);cursor:zoom-in}
+.identity{padding-bottom:12px;color:var(--ink)}.identity h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.identity p{margin:0;color:var(--muted)}
+main{max-width:1000px;margin:26px auto 70px;padding:0 24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel h2{margin:0 0 9px;font-size:20px}.about{color:var(--muted);line-height:1.7;margin:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{margin:0;border-radius:15px;overflow:hidden;background:var(--bg);border:1px solid var(--line);cursor:zoom-in}
+.tile img{width:100%;height:280px;display:block;object-fit:cover;transition:transform .25s}.tile:hover img{transform:scale(1.035)}
+.tile figcaption{padding:10px 12px;color:var(--muted);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:12px}.action.primary{background:var(--accent);border-color:var(--accent);color:white}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+.viewer{position:fixed;inset:0;background:#030712f2;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.viewer.open{display:flex}
+.viewer-inner{width:min(100%,1100px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.viewer img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;transition:transform .15s;cursor:zoom-in}
+.viewer-caption{color:#fff;margin:12px 0 8px}.viewer-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.viewer-tools button,.viewer-close{color:#fff;background:#ffffff20;border:1px solid #ffffff55;border-radius:10px;padding:9px 13px}
+.viewer-close{position:absolute;right:0;top:0;font-size:24px;padding:4px 13px}
+@media(max-width:650px){.hero{height:255px}.profile-card{margin-top:-66px;align-items:center;gap:14px;padding:0 16px}.avatar{width:126px;height:126px;border-width:5px}.identity{padding:0}.identity h1{font-size:23px}.identity p{font-size:13px}main{padding:0 14px;margin-top:22px}.panel{padding:17px}.gallery{grid-template-columns:1fr}.tile img{height:290px}}
 </style>
 </head>
 <body>
-<header>
-  <span class="tag">Personal Website</span>
-  <h1>Ejazulhaq Dar</h1>
-  <p>Welcome to my personal website and photo gallery</p>
-</header>
-<main class="wrap">
-  <section class="intro">
-    <h2>Welcome</h2>
-    <p>Explore my photo gallery. Tap any picture to view it, zoom in or out, and enjoy the gallery on your phone or computer.</p>
-  </section>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Search photos..." aria-label="Search photos">
-    <button class="btn" id="uploadBtn">＋ Add Photos</button>
-    <input id="fileInput" type="file" accept="image/*" multiple hidden>
-    <button class="btn secondary" id="settingsBtn">⚙ Settings</button>
-    <button class="btn secondary" id="themeBtn">☾ Dark mode</button>
-  </div>
-  <section class="settings" id="settings" aria-label="Gallery settings">
-    <label>Gallery layout<select id="layout"><option value="grid">Grid</option><option value="large">Large pictures</option><option value="compact">Compact</option></select></label>
-    <label>Image order<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name A–Z</option></select></label>
-    <label><input type="checkbox" id="captions" checked> Show captions</label>
-  </section>
-  <section class="gallery" id="gallery" aria-label="Photo gallery">
-    <div class="empty">Your gallery is ready. Select <b>Add Photos</b> to choose pictures from your device.</div>
-  </section>
-  <footer>© <span id="year"></span> Ejazulhaq Dar · Personal Website</footer>
-</main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div class="viewer">
-    <button class="close" id="close" aria-label="Close">×</button>
-    <img id="largeImage" alt="Selected photo">
-    <div class="caption" id="largeCaption"></div>
-    <div class="viewer-controls">
-      <button id="minus" aria-label="Zoom out">− Zoom out</button>
-      <button id="plus" aria-label="Zoom in">＋ Zoom in</button>
-      <button id="reset">Reset zoom</button>
-      <button id="prev">← Previous</button>
-      <button id="next">Next →</button>
+<nav class="topbar">
+  <a class="brand" href="#home">EJAZULHAQ<span>.</span></a>
+  <div class="menu-wrap">
+    <button class="dots" id="menuBtn" aria-label="Open menu" aria-expanded="false">⋮</button>
+    <div class="menu" id="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#gallery">Photo Gallery</a>
+      <button id="themeBtn">Switch to dark mode</button>
     </div>
   </div>
+</nav>
+<header id="home">
+  <div class="hero"><img class="cover zoomable" src="images/cover.png" alt="Mountain background photo"></div>
+  <div class="profile-card">
+    <img class="avatar zoomable" src="images/profile.png" alt="Ejazulhaq Dar profile picture">
+    <div class="identity"><h1>Ejazulhaq Dar</h1><p>Personal Profile</p></div>
+  </div>
+</header>
+<main>
+  <section class="panel" id="about">
+    <h2>About Me</h2>
+    <p class="about">Welcome to my personal website. This is my profile and photo gallery. Explore the pictures below — tap any photo to open it in full screen and zoom in or out.</p>
+  </section>
+  <section class="panel" id="gallery">
+    <div class="section-head"><h2>My Photo Gallery</h2><span style="color:var(--muted);font-size:13px">2 photos</span></div>
+    <div class="gallery">
+      <figure class="tile zoomable" data-caption="Profile Picture"><img src="images/profile.png" alt="Profile picture"><figcaption>Profile Picture</figcaption></figure>
+      <figure class="tile zoomable" data-caption="Kashmir Background"><img src="images/cover.png" alt="Mountain background photo"><figcaption>Kashmir Background</figcaption></figure>
+    </div>
+  </section>
+  <section class="panel" id="contact">
+    <h2>Quick Links</h2>
+    <div class="actions"><a class="action primary" href="#home">Home</a><a class="action" href="#about">About Me</a><a class="action" href="#gallery">My Photos</a></div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Ejazulhaq Dar. All rights reserved.</footer>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <div class="viewer-inner">
+  <button class="viewer-close" id="closeViewer" aria-label="Close">×</button>
+  <img id="viewerImg" alt="Expanded photo">
+  <div class="viewer-caption" id="viewerCaption"></div>
+  <div class="viewer-tools"><button id="zoomOut">− Zoom out</button><button id="zoomIn">＋ Zoom in</button><button id="zoomReset">Reset</button><button id="prev">← Previous</button><button id="next">Next →</button></div>
+ </div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let photos=[],active=0,zoom=1;
 $('year').textContent=new Date().getFullYear();
-$('uploadBtn').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=e=>{
-  [...e.target.files].forEach(file=>{
-    if(!file.type.startsWith('image/'))return;
-    const url=URL.createObjectURL(file);
-    photos.push({name:file.name.replace(/\.[^.]+$/,''),url,added:Date.now()+Math.random()});
-  });
-  e.target.value='';render();
-};
-function render(){
-  const q=$('search').value.toLowerCase();
-  let list=photos.filter(p=>p.name.toLowerCase().includes(q));
-  const sort=$('sort').value;
-  list.sort((a,b)=>sort==='old'?a.added-b.added:sort==='az'?a.name.localeCompare(b.name):b.added-a.added);
-  const gallery=$('gallery');gallery.innerHTML='';
-  const layout=$('layout').value;
-  gallery.style.gridTemplateColumns=layout==='large'?'repeat(auto-fill,minmax(300px,1fr))':layout==='compact'?'repeat(auto-fill,minmax(145px,1fr))':'repeat(auto-fill,minmax(210px,1fr))';
-  if(!list.length){gallery.innerHTML='<div class="empty">'+(photos.length?'No photos match your search.':'Your gallery is ready. Select <b>Add Photos</b> to choose pictures from your device.')+'</div>';return}
-  list.forEach(p=>{
-    const index=photos.indexOf(p),card=document.createElement('article');card.className='photo';
-    const img=document.createElement('img');img.src=p.url;img.alt=p.name;img.loading='lazy';
-    const cap=document.createElement('div');cap.className='caption';cap.textContent=p.name;cap.hidden=!$('captions').checked;
-    const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Remove photo';del.setAttribute('aria-label','Remove '+p.name);
-    del.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(photos[index].url);photos.splice(index,1);render()};
-    card.append(img,cap,del);card.onclick=()=>openViewer(index);gallery.append(card);
-  });
-}
-function openViewer(index){active=index;zoom=1;updateViewer();$('modal').classList.add('open')}
-function updateViewer(){if(!photos.length)return;const p=photos[active];$('largeImage').src=p.url;$('largeImage').style.transform=`scale(${zoom})`;$('largeCaption').textContent=p.name}
-function change(step){if(!photos.length)return;active=(active+step+photos.length)%photos.length;zoom=1;updateViewer()}
-$('close').onclick=()=>$('modal').classList.remove('open');
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
-$('plus').onclick=()=>{zoom=Math.min(zoom+.2,4);updateViewer()};
-$('minus').onclick=()=>{zoom=Math.max(zoom-.2,.5);updateViewer()};
-$('reset').onclick=()=>{zoom=1;updateViewer()};
-$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);
-document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('open'))return;if(e.key==='Escape')$('modal').classList.remove('open');if(e.key==='ArrowRight')change(1);if(e.key==='ArrowLeft')change(-1);if(e.key==='+')$('plus').click();if(e.key==='-')$('minus').click()});
-$('settingsBtn').onclick=()=>$('settings').classList.toggle('open');
-$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light mode':'☾ Dark mode'};
-$('search').oninput=render;$('sort').onchange=render;$('layout').onchange=render;$('captions').onchange=render;
-render();
+$('menuBtn').addEventListener('click',()=>{$('menu').classList.toggle('show');$('menuBtn').setAttribute('aria-expanded',$('menu').classList.contains('show'))});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').classList.remove('show')});
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'Switch to light mode':'Switch to dark mode'};
+const items=[...document.querySelectorAll('.zoomable')];let current=0,scale=1;
+function show(i){current=(i+items.length)%items.length;const el=items[current],img=el.matches('img')?el:el.querySelector('img');$('viewerImg').src=img.src;$('viewerImg').alt=img.alt;$('viewerCaption').textContent=el.dataset.caption||img.alt;scale=1;applyScale();$('viewer').classList.add('open')}
+function applyScale(){$('viewerImg').style.transform=`scale(${scale})`}
+items.forEach((el,i)=>el.addEventListener('click',()=>show(i)));
+$('closeViewer').onclick=()=>$('viewer').classList.remove('open');
+$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))$('viewer').classList.remove('open')});
+$('zoomIn').onclick=()=>{scale=Math.min(4,scale+.25);applyScale()};
+$('zoomOut').onclick=()=>{scale=Math.max(.5,scale-.25);applyScale()};
+$('zoomReset').onclick=()=>{scale=1;applyScale()};
+$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;if(e.key==='Escape')$('viewer').classList.remove('open');if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
 </script>
-</body>
-</html>
+</body></html>
