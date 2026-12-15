@@ -14,6 +14,11 @@
     .slides img:nth-child(1){animation-delay:0s}
     .slides img:nth-child(2){animation-delay:6s}
     .slides img:nth-child(3){animation-delay:12s}
+    
+<div class="side-heading">PHOTO MANAGER</div>
+<button class="side-link" onclick="openPhotoManager()">📁 Create / Manage Folders</button>
+<button class="side-link" onclick="document.getElementById('photoUpload').click()">📤 Upload Photos</button>
+    
     @keyframes show{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
     .shade{background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.35))}
     .intro{position:relative;z-index:2;padding:32px 18px}
@@ -63,6 +68,133 @@
     <a href="https://www.facebook.com/share/1CVXGc4Urg/" target="_blank" rel="noopener">Facebook 2</a>
     <a href="https://wa.me/923411699901?s=t" target="_blank" rel="noopener">WhatsApp</a>
   </section>
-  <footer>© 2026 EJAZ UL HAQ All right reserved</footer>
+  
+<section id="photoManager" class="container section" style="display:none">
+  <div class="section-head">
+    <small>ADMIN PHOTO CONTROL</small>
+    <h2>Photo <span class="gold">Manager</span></h2>
+    <p>Create folders and organize your photos.</p>
+  </div>
+
+  <div class="about-card">
+    <h3 class="gold">Create New Folder</h3>
+    <input id="newFolder" placeholder="Enter folder name">
+    <button class="btn" onclick="createFolder()">+ Create Folder</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Upload Photos</h3>
+    <select id="uploadFolder" class="select">
+      <option value="Personal">Personal</option>
+      <option value="Army">Army</option>
+      <option value="Memories">Memories</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input id="photoUpload" type="file"
+      accept="image/*" multiple
+      style="display:block;margin:18px auto">
+
+    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">My Folders</h3>
+    <div id="folderList"></div>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Uploaded Photos</h3>
+    <div id="uploadedList"></div>
+
+    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
+  </div>
+</section>
+  
+<section id="photoManager" class="container section" style="display:none">
+  <div class="section-head">
+    <small>ADMIN PHOTO CONTROL</small>
+    <h2>Photo <span class="gold">Manager</span></h2>
+    <p>Create folders and organize your photos.</p>
+  </div>
+
+  <div class="about-card">
+    <h3 class="gold">Create New Folder</h3>
+    <input id="newFolder" placeholder="Enter folder name">
+    <button class="btn" onclick="createFolder()">+ Create Folder</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Upload Photos</h3>
+    <select id="uploadFolder" class="select">
+      <option value="Personal">Personal</option>
+      <option value="Army">Army</option>
+      <option value="Memories">Memories</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input id="photoUpload" type="file"
+      accept="image/*" multiple
+      style="display:block;margin:18px auto">
+
+    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">My Folders</h3>
+    <div id="folderList"></div>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Uploaded Photos</h3>
+    <div id="uploadedList"></div>
+
+    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
+  </div>
+</section>
+  
+<section id="photoManager" class="container section" style="display:none">
+  <div class="section-head">
+    <small>ADMIN PHOTO CONTROL</small>
+    <h2>Photo <span class="gold">Manager</span></h2>
+    <p>Create folders and organize your photos.</p>
+  </div>
+
+  <div class="about-card">
+    <h3 class="gold">Create New Folder</h3>
+    <input id="newFolder" placeholder="Enter folder name">
+    <button class="btn" onclick="createFolder()">+ Create Folder</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Upload Photos</h3>
+    <select id="uploadFolder" class="select">
+      <option value="Personal">Personal</option>
+      <option value="Army">Army</option>
+      <option value="Memories">Memories</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input id="photoUpload" type="file"
+      accept="image/*" multiple
+      style="display:block;margin:18px auto">
+
+    <button class="btn" onclick="uploadPhotos()">Upload Selected Photos</button>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">My Folders</h3>
+    <div id="folderList"></div>
+
+    <hr style="margin:25px 0;opacity:.2">
+
+    <h3 class="gold">Uploaded Photos</h3>
+    <div id="uploadedList"></div>
+
+    <button class="btn" onclick="closePhotoManager()">Close Manager</button>
+  </div>
+</section>
+
+ <footer>© 2026 EJAZ UL HAQ All right reserved</footer>
 </body>
 </html>
