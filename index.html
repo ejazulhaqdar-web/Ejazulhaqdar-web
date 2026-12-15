@@ -6,10 +6,14 @@
   <title>EJAZ UL HAQ | Personal Website</title>
   <meta name="description" content="Official personal website of Ejaz Ul Haq.">
   <style>
-    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#0d1117;color:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#0d1117;color:#fff}
     .hero{min-height:78vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-    .slides,.shade{position:absolute;inset:0}.slides img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 18s infinite}
-    .slides img:nth-child(1){animation-delay:0s}.slides img:nth-child(2){animation-delay:6s}.slides img:nth-child(3){animation-delay:12s}
+    .slides,.shade{position:absolute;inset:0}
+    .slides img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 18s infinite}
+    .slides img:nth-child(1){animation-delay:0s}
+    .slides img:nth-child(2){animation-delay:6s}
+    .slides img:nth-child(3){animation-delay:12s}
     @keyframes show{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
     .shade{background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.35))}
     .intro{position:relative;z-index:2;padding:32px 18px}
@@ -22,20 +26,21 @@
     h2{text-align:center;margin:0 0 26px;font-size:30px}
     .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
     .gallery img{width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid #ffffff22}
-    .links{text-align:center}.links a{display:inline-block;margin:8px;padding:12px 18px;background:#243244;color:white;border-radius:24px;text-decoration:none}
+    .links{text-align:center}
+    .links a{display:inline-block;margin:8px;padding:12px 18px;background:#243244;color:white;border-radius:24px;text-decoration:none}
     footer{text-align:center;padding:22px;background:#151c26;color:#cbd5e1}
   </style>
 </head>
 <body>
   <header class="hero" id="home">
     <div class="slides">
-      <img src="images/army-left.jpg" alt="Ejaz portrait one">
-      <img src="images/army-center.jpg" alt="Ejaz portrait two">
-      <img src="images/army-right.jpg" alt="Ejaz portrait three">
+      <img src="army-left.jpg" alt="Ejaz portrait one">
+      <img src="army-center.jpg" alt="Ejaz portrait two">
+      <img src="army-right.jpg" alt="Ejaz portrait three">
     </div>
     <div class="shade"></div>
     <div class="intro">
-      <img class="profile" src="images/profile-suit.jpg" alt="Ejaz Ul Haq profile photo">
+      <img class="profile" src="profile-suit.jpg" alt="Ejaz Ul Haq profile photo">
       <h1>EJAZ UL HAQ</h1>
       <p>Welcome to my personal website</p>
     </div>
@@ -44,10 +49,10 @@
   <section id="gallery">
     <h2>My Photo Gallery</h2>
     <div class="gallery">
-      <img src="images/army-left.jpg" alt="Army portrait">
-      <img src="images/army-center.jpg" alt="Army portrait">
-      <img src="images/army-right.jpg" alt="Army portrait">
-      <img src="images/profile-suit.jpg" alt="Formal profile portrait">
+      <img src="army-left.jpg" alt="Army portrait">
+      <img src="army-center.jpg" alt="Army portrait">
+      <img src="army-right.jpg" alt="Army portrait">
+      <img src="profile-suit.jpg" alt="Formal profile portrait">
     </div>
   </section>
   <section id="social" class="links">
