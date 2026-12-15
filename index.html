@@ -1,35 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejaz Ul Haq Dar - Official</title>
+<title>Ejaz Ul Haq Dar</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:white}
-.cover{position:relative;height:280px;background:url('pic1.jpg') center/cover}
-.cover::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.35)}
-.topbar{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:space-between;padding:0 15px;z-index:10}
-.logo{font-weight:bold;font-size:20px;color:white}
-.dots{position:relative}
-.dots-btn{background:rgba(0,0,0,0.6);color:white;border:none;font-size:24px;width:40px;height:40px;border-radius:50%;cursor:pointer}
-.dots-menu{display:none;position:absolute;right:0;top:45px;background:white;color:black;width:190px;border-radius:12px;overflow:hidden}
-.dots-menu button{width:100%;padding:12px;text-align:left;border:none;background:white;cursor:pointer;font-size:15px}
-.profile{position:relative;text-align:center;margin-top:-80px;z-index:5}
-.profile img{width:155px;height:155px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:white}
-.profile h1{margin-top:10px;font-size:28px}
-.profile p{color:#00d4ff}
+body{background:#f2f2f2;color:#111}
+.cover{height:260px;background:#222 url('pic1.jpg') center/cover no-repeat;display:flex;justify-content:space-between;padding:15px}
+.logo{color:white;font-weight:bold;font-size:20px;text-shadow:0 2px 5px black}
+.dots-btn{background:black;color:white;border:none;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.profile{text-align:center;margin-top:-75px}
+.profile img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:#ccc}
+.profile h1{margin-top:10px;font-size:26px}
+.profile p{color:#007bff;font-weight:bold}
 .btns{display:flex;justify-content:center;gap:10px;margin:15px}
-.btn{padding:11px 20px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
-.follow{background:#00d4ff;color:black}
-.msg{background:white;color:black}
-section{max-width:900px;margin:auto;padding:20px}
-h2{color:#00d4ff;margin-bottom:12px}
-.about{background:#1a1a1a;padding:18px;border-radius:15px;line-height:1.7}
-.links{display:grid;gap:12px}
-.link-card{background:#1a1a1a;padding:15px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:white}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.gallery img{width:100%;height:190px;object-fit:cover;border-radius:12px;cursor:pointer}
-.contact{text-align:center;background:#16213e;padding:20px;border-radius:15px}
-.contact a{color:#00d4ff;text-decoration:none;font-weight:bold}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;
+.btn{padding:11px 22px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
+.follow{background:#00d4ff}
+.msg{background:#111;color:white}
+.box{max-width:850px;margin:15px auto;background:white;padding:18px;border-radius:15px}
+.box h2{color:#007bff;margin-bottom:10px}
+.link{display:block;background:#111;color:white;padding:14px;border-radius:12px;margin-bottom:10px;text-decoration:none;font-weight:bold}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#ddd;cursor:pointer}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center}
+#lightbox img{max-width:95%;max-height:85%}
+</style>
+</head>
+<body>
+
+<div class="cover">
+<div class="logo">EJAZ DAR ✨</div>
+<div><button class="dots-btn" onclick="alert('Setting: Dark Mode / Share / About')">⋮</button></div>
+</div>
+
+<div class="profile">
+<img src="pic3.jpg" onerror="this.src='pic1.jpg'" alt="Ejaz">
+<h1>Ejaz Ul Haq Dar</h1>
+<p>Kashmir | Pak Army | Creator</p>
+<div class="btns">
+<button class="btn follow" onclick="alert('Thanks For Following ❤️')">+ Follow</button>
+<button class="btn msg" onclick="window.open('https://wa.me/923001234567')">💬 Message</button>
+</div>
+</div>
+
+<div class="box">
+<h2>About Me</h2>
+<p>Assalam-o-Alaikum! Mera naam Ejaz Ul Haq Dar hai, main Ajk Kashmir se hoon. Ye meri official website hai.</p>
+</div>
+
+<!-- GALLERY AB UPAR HAI -->
+<div class="box">
+<h2>My Gallery - Click To Open 📸</h2>
+<div class="gallery">
+<img src="pic1.jpg" onclick="openImg(this.src)">
+<img src="pic2.jpg" onclick="openImg(this.src)">
+<img src="pic3.jpg" onclick="openImg(this.src)">
+<img src="pic4.jpg" onclick="openImg(this.src)">
+<img src="pic5.jpg" onclick="openImg(this.src)">
+<img src="pic6.jpg" onclick="openImg(this.src)">
+<img src="pic7.jpg" onclick="openImg(this.src)">
+<img src="pic8.jpg" onclick="openImg(this.src)">
+<img src="pic9.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- LINKS AB END PAR HAIN -->
+<div class="box">
+<h2>My Links 🔗</h2>
+<a class="link" href="https://instagram.com/ejazulhaqdar">📸 Instagram ➡️</a>
+<a class="link" href="https://facebook.com/ejazulhaqdar">📘 Facebook ➡️</a>
+<a class="link" href="https://tiktok.com/@ejazulhaqdar">🎵 TikTok ➡️</a>
+<a class="link" href="https://wa.me/923001234567">💬 WhatsApp - 0300-1234567 ➡️</a>
+<a class="link" href="tel:+923001234567">📞 Call Me ➡️</a>
+</div>
+
+<div class="box" style="text-align:center">
+<p>📍 Ajk, Kashmir</p>
+<p>© 2026 Ejaz Ul Haq Dar all copyright Reserved</p>
+</div>
+
+<a class="wa" href="https://wa.me/923001234567">💬</a>
+<div id="lightbox" onclick="this.style.display='none'"><img id="bigImg" src=""></div>
+
+<script>
+function openImg(s){document.getElementById('bigImg').src=s;document.getElementById('lightbox').style.display='flex'}
+</script>
+</body>
+</html>
