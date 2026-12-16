@@ -2,16 +2,23 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-horizantal, initial-scale=1.0">
-<title>Ejaz Ul Haq Dar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejaz Ul Haq Dar | Personal Website</title>
+<meta name="description" content="Ejaz Ul Haq Dar - Ajk | Pak Army | Kashmir - Official Website, Gallery & Links">
+<link rel="icon" type="image/jpeg" href="pic3.jpg">
+<meta property="og:title" content="Ejaz Ul Haq Dar - Official Website">
+<meta property="og:description" content="Ajk | Pak Army | Kashmir - Click to see my Gallery & Links">
+<meta property="og:image" content="pic3.jpg">
+<meta property="og:type" content="website">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;color:#111}
-.cover{height:280px;background:#222 url('pic3.jpg') center/cover no-repeat;display:flex;justify-content:space-between;padding:15px}
-.logo{color:white;font-weight:bold;font-size:20px;text-shadow:0 2px 5px black}
-.dots-btn{background:dark white;color:white;border:none;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer}
-.profile{text-align:center;margin-top:-75px}
-.profile img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:#ccc}
+body{background:#f2f2f2;color:#111;padding-bottom:90px}
+.cover-box{height:280px;overflow:hidden;position:relative;background:#222}
+.cover-box img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{position:absolute;top:15px;left:15px;color:white;font-weight:bold;font-size:20px;text-shadow:0 2px 5px black}
+.dots-btn{position:absolute;top:12px;right:15px;background:black;color:white;border:none;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.profile{text-align:center;margin-top:-75px;position:relative}
+.profile img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:#ccc}
 .profile h1{margin-top:10px;font-size:26px}
 .profile p{color:#007bff;font-weight:bold}
 .btns{display:flex;justify-content:center;gap:10px;margin:15px}
@@ -20,29 +27,34 @@ body{background:#f2f2f2;color:#111}
 .msg{background:#111;color:white}
 .box{max-width:850px;margin:15px auto;background:white;padding:18px;border-radius:15px}
 .box h2{color:#007bff;margin-bottom:10px}
-.link{display:block;background:#111;color:white;padding:14px;border-radius:12px;margin-bottom:10px;text-decoration:none;font-weight:bold}
+.link{display:block;background:#111;color:white;padding:14px;border-radius:12px;margin-bottom:10px;text-decoration:none}
+.link b{font-size:17px;display:block}
+.link span{font-size:13px;color:#00d4ff;word-break:break-all;display:block;margin-top:4px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#ddd;cursor:pointer}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}
-#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center}
+.gallery img.hidden{display:none}
+.see-btn{display:block;margin:15px auto 0;background:#007bff;color:white;border:none;padding:12px 30px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:99}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;flex-direction:column}
 #lightbox img{max-width:95%;max-height:85%}
+#lightbox p{color:white;margin-top:10px}
 </style>
 </head>
 <body>
 
-<div class="cover">
-<div class="logo">Ejaz ul haq 🇸🇦 </div>
-<div><button class="dots-btn" onclick="window.open('Setting: Dark Mode / Share / About')">⋮</button></div>
+<div class="cover-box">
+<img src="pic2.jpg" alt="Cover">
+<div class="logo">EJAZ DAR ✨</div>
+<button class="dots-btn" onclick="alert('Setting')">⋮</button>
 </div>
 
-<!-- PROFILE PIC = profile.jpg - Suit wali -->
 <div class="profile">
-<img src="pic1.jpg" alt="Ejaz">
+<img src="pic3.jpg" alt="Ejaz">
 <h1>Ejaz Ul Haq Dar</h1>
-<p>Ajk |PAK ARMY|Kashmir </p>
+<p>Ajk | Pak Army | Kashmir</p>
 <div class="btns">
-<button class="btn follow" onclick="window.Follow('Thanks For Following ❤️')">+ Follow</button>
-<button class="btn msg" onclick="window.open('https://wa.me/923001234567')">💬 Message</button>
+<button class="btn follow" onclick="window.open('https://www.instagram.com/ejazulhaqdar','_blank')">+ Follow</button>
+<button class="btn msg" onclick="window.open('https://wa.me/923411699901','_blank')">💬 Message</button>
 </div>
 </div>
 
@@ -51,10 +63,9 @@ body{background:#f2f2f2;color:#111}
 <p>Assalam-o-Alaikum! Mera naam Ejaz Ul Haq Dar hai, main Ajk Kashmir se hoon. Ye meri official website hai.</p>
 </div>
 
-<!-- GALLERY UPAR -->
 <div class="box">
-<h2>My Gallery - Click To Open 📸</h2>
-<div class="gallery">
+<h2>My Gallery 📸 (29 Pictures)</h2>
+<div class="gallery" id="myGallery">
 <img src="pic1.jpg" onclick="openImg(this.src)">
 <img src="pic2.jpg" onclick="openImg(this.src)">
 <img src="pic3.jpg" onclick="openImg(this.src)">
@@ -62,36 +73,82 @@ body{background:#f2f2f2;color:#111}
 <img src="pic5.jpg" onclick="openImg(this.src)">
 <img src="pic6.jpg" onclick="openImg(this.src)">
 <img src="pic7.jpg" onclick="openImg(this.src)">
-<img src="pic8.jpg" onclick="openImg(this.src)">
-<img src="pic9.jpg" onclick="openImg(this.src)">
-<img src="pic26.jpg" onclick="openImg(this.src)">
-<img src="pic27.jpg" onclick="openImg(this.src)">
-<img src="pic28.jpg" onclick="openImg(this.src)">
-<img src="pic29.jpg" onclick="openImg(this.src)">
-<img src="pic30.jpg" onclick="openImg(this.src)">
+<img src="pic8.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic9.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic10.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic11.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic12.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic13.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic14.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic15.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic16.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic17.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic18.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic19.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic20.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic21.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic22.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic23.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic24.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic25.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic26.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic27.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic28.jpg" onclick="openImg(this.src)" class="hidden">
+<img src="pic29.jpg" onclick="openImg(this.src)" class="hidden">
 </div>
+<button class="see-btn" id="seeBtn" onclick="toggleGallery()">See More ↓</button>
 </div>
 
-<!-- LINKS END PAR -->
 <div class="box">
 <h2>My Links 🔗</h2>
-<a class="link" href="https://instagram.com/ejazulhaqdar">INSTAGRAM</a>
-<a class="link" href="https://facebook.com/ejazulhaqdar">FACEBOOK</a>
-<a class="link" href="https://tiktok.com/@ejazulhaqdar">TikTok</a>
-<a class="link" href="https://wa.me/923411699901">💬 WhatsApp - 03411699901 ➡️</a>
-<a class="link" href="tel:+923411699901">📞 Call Me ➡️</a>
+<a class="link" href="https://www.instagram.com/ejazulhaqdar" target="_blank">
+<b>📸 Instagram ➡️</b>
+<span>https://www.instagram.com/ejazulhaqdar</span>
+</a>
+<a class="link" href="https://www.tiktok.com/@fojiboy512" target="_blank">
+<b>🎵 TikTok - @fojiboy512 ➡️</b>
+<span>https://www.tiktok.com/@fojiboy512</span>
+</a>
+<a class="link" href="https://www.facebook.com/share/1DzMKxpSz2/" target="_blank">
+<b>📘 Facebook 1 ➡️</b>
+<span>https://www.facebook.com/share/1DzMKxpSz2/</span>
+</a>
+<a class="link" href="https://www.facebook.com/share/191MUfNQv2/" target="_blank">
+<b>📘 Facebook 2 ➡️</b>
+<span>https://www.facebook.com/share/191MUfNQv2/</span>
+</a>
+<a class="link" href="https://wa.me/923411699901" target="_blank">
+<b>💬 WhatsApp ➡️</b>
+<span>https://wa.me/923411699901</span>
+</a>
+<a class="link" href="tel:+923411699901">
+<b>📞 Call Me ➡️</b>
+<span>03411699901</span>
+</a>
 </div>
 
 <div class="box" style="text-align:center">
 <p>📍 Ajk Kashmir, Pakistan</p>
-<p>© 2026 Ejaz Ul Haq Dar All Copyright Reserved</p>
+<p>© 2026 Ejaz Ul Haq Dar<br>All Copyright Reserved</p>
 </div>
 
-<a class="wa" href="https://wa.me/923411699901">💬</a>
-<div id="lightbox" onclick="this.style.display='none'"><img id="bigImg" src=""></div>
-
+<a class="wa" href="https://wa.me/923411699901" target="_blank">💬</a>
+<div id="lightbox" onclick="this.style.display='none'"><img id="bigImg" src=""><p>Click kahi bhi karo band ho jayegi</p></div>
 <script>
 function openImg(s){document.getElementById('bigImg').src=s;document.getElementById('lightbox').style.display='flex'}
+function toggleGallery(){
+  var hidden = document.querySelectorAll('.gallery img.hidden');
+  var btn = document.getElementById('seeBtn');
+  if(hidden.length > 0){
+    document.querySelectorAll('.gallery img').forEach(function(im){im.classList.remove('hidden')});
+    btn.innerText = 'See Less ↑';
+  } else {
+    var all = document.querySelectorAll('.gallery img');
+    all.forEach(function(im, i){ if(i >= 7){ im.classList.add('hidden') } });
+    btn.innerText = 'See More ↓';
+  }
+}
+document.querySelectorAll('.gallery img').forEach(function(im){im.onerror=function(){im.style.display='none'}})
 </script>
 </body>
 </html>
