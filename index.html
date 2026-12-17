@@ -1,95 +1,188 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejaz Ul Haq Dar</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;color:#111;padding-bottom:90px}
-body.dark{background:#121212;color:white}
-body.dark .box{background:#1e1e1e;color:white}
-body.dark .link{background:#333;color:white}
-body.dark #settingsMenu{background:#1e1e1e;color:white}
-body.font-big{font-size:19px}
-.cover-box{height:280px;overflow:hidden;position:relative;background:#222}
-.cover-box img{width:100%;height:100%;object-fit:cover;display:block}
-.logo{position:absolute;top:15px;left:15px;color:white;font-weight:bold;font-size:20px}
-.settings-corner{position:absolute;top:12px;right:15px;background:black;color:white;border:none;font-size:22px;width:45px;height:45px;border-radius:50%;cursor:pointer;z-index:10}
-.profile{text-align:center;margin-top:20px;background:white;padding:20px 10px 10px;max-width:850px;margin-left:auto;margin-right:auto;border-radius:15px}
-.profile img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid #00d4ff;background:#ccc;cursor:pointer;display:block;margin:0 auto}
-.profile img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #00d4ff;background:#ccc;cursor:pointer}
-.profile h1{margin-top:10px;font-size:26px}
-.profile p{color:#007bff;font-weight:bold}
-.btns{display:flex;justify-content:center;gap:10px;margin:15px}
-.btn{padding:11px 22px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
-.follow{background:#00d4ff}
-.msg{background:#111;color:white}
-.box{max-width:850px;margin:15px auto;background:white;padding:18px;border-radius:15px}
-.box h2{color:#007bff;margin-bottom:10px}
-.link{display:block;background:#111;color:white;padding:14px;border-radius:12px;margin-bottom:10px;text-decoration:none}
-.link b{font-size:17px;display:block}
-.link span{font-size:13px;color:#00d4ff;word-break:break-all;display:block;margin-top:4px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#ddd;cursor:pointer}
-.gallery img.hidden{display:none}
-.see-btn{display:block;margin:15px auto 0;background:#007bff;color:white;border:none;padding:12px 30px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}
-#lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:200;text-align:center}
-#lightbox img{max-width:100%;max-height:100%;margin-top:50px}
-#closeBtn{position:fixed;top:15px;right:15px;background:white;color:black;border:none;width:45px;height:45px;border-radius:50%;font-size:22px;font-weight:bold;cursor:pointer;z-index:201}
-#settingsBg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:300}
-#settingsMenu{display:none;position:fixed;left:0;right:0;bottom:0;background:white;border-radius:20px 20px 0 0;padding:15px;padding-bottom:30px;z-index:301;max-width:500px;margin:0 auto;max-height:88vh;overflow-y:auto}
-.set-item{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px;cursor:pointer;font-weight:bold;font-size:16px;border:none;width:100%;background:transparent;color:inherit;text-align:left}
-.set-item:active{background:#eee}
-.set-item .left{display:flex;align-items:center;gap:12px}
-.set-item span.icon{font-size:22px;width:35px;text-align:center}
-.set-handle{width:50px;height:5px;background:#ccc;border-radius:10px;margin:0 auto 12px}
-.set-title{text-align:center;font-weight:bold;margin-bottom:10px;font-size:18px}
-.set-label{font-size:13px;color:#888;margin:12px 4px 4px;font-weight:bold}
-.toggle{width:52px;height:28px;background:#ccc;border-radius:20px;position:relative;flex-shrink:0}
-.toggle::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;background:white;border-radius:50%;transition:0.2s}
-.toggle.on{background:#00d4ff}
-.toggle.on::after{left:27px}
-#toast{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px 20px;border-radius:25px;z-index:400;font-weight:bold;white-space:nowrap}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Ejaz Gallery Pro</title>
+  <meta name="description" content="Ejaz Gallery Pro — a personal photo gallery.">
+  <style>
+    :root{--bg:#090d18;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#aab3c7;--text:#f6f7fb;--accent:#8b9cff;--accent2:#c18cff;--danger:#ff7185;--shadow:0 18px 55px rgba(0,0,0,.28)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#26335e 0,transparent 38%),radial-gradient(ellipse at 100% 25%,#42265d 0,transparent 34%),var(--bg)}
+    button,input{font:inherit} button{cursor:pointer}
+    .wrap{max-width:1200px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border:1px solid var(--line);background:rgba(15,20,37,.68);backdrop-filter:blur(18px);border-radius:22px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:5}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:900;color:#101326}.brand h1{font-size:17px;margin:0;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px;letter-spacing:.16em}
+    .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:13px;padding:10px 15px;background:rgba(255,255,255,.08);color:var(--text);font-weight:650}.btn.primary{background:linear-gradient(120deg,#7d8fff,#b77df0);border:0;color:#101326}.btn.danger{color:#ff9cac}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .hero{padding:66px 8px 34px}.eyebrow{color:#b9c4ff;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h2{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:14px 0;background:linear-gradient(100deg,#fff,#c6ceff 55%,#d9b9ff);background-clip:text;color:transparent}.hero p{max-width:600px;color:var(--muted);line-height:1.7;margin:0}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 16px;flex-wrap:wrap}.toolbar h3{margin:0;font-size:20px}.folders{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 24px}.chip{padding:9px 14px;border:1px solid var(--line);background:var(--panel);border-radius:999px;color:#dce1f2}.chip.active{background:#dce2ff;color:#171b31;border-color:transparent;font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.photo{border:1px solid var(--line);background:var(--panel);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}.photo button.image{display:block;width:100%;padding:0;border:0;background:#111827;aspect-ratio:4/3;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.photo button.image:hover img{transform:scale(1.06)}.photo-info{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.photo-info strong{font-size:13px;overflow-wrap:anywhere}.photo-info small{color:var(--muted)}.empty{padding:42px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+    .admin{margin:38px 0 20px;padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.055);backdrop-filter:blur(16px);border-radius:22px;box-shadow:var(--shadow)}.admin h3{margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.hidden{display:none!important}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.field{flex:1;min-width:190px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.24);color:var(--text);outline:none}.field:focus{border-color:#9caaff}.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}.status{font-size:13px;color:#b9c4ff;min-height:20px;margin-top:10px}.adminlist{display:grid;gap:8px;margin-top:15px}.adminitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.16);font-size:13px}.adminitem span{overflow-wrap:anywhere}
+    footer{text-align:center;color:#778198;font-size:12px;padding:36px 10px}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.open{display:flex}.modal img{max-width:min(96vw,1200px);max-height:88vh;object-fit:contain;border-radius:12px}.close{position:absolute;top:18px;right:18px;border:1px solid #ffffff55;background:#222;color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
+    @media(max-width:600px){.wrap{padding:13px}.hero{padding:48px 4px 24px}header{padding:12px;border-radius:17px}.brand h1{font-size:14px}.btn{padding:9px 11px;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{border-radius:14px}.photo-info{padding:9px}.admin{padding:16px}.logo{width:38px;height:38px}}
+  </style>
 </head>
 <body>
-<div class="cover-box"><img src="pic2.jpg"><div class="logo">Ejaz Ul Haq 🇸🇦</div><button class="settings-corner" onclick="openSettings()">⚙️</button></div>
-<div class="profile"><img src="pic1.jpg" onclick="openImg(this.src)"><h1>Ejaz Ul Haq Dar</h1><p>Ajk | Pak Army | Kashmir</p><div class="btns"><button class="btn follow" onclick="window.open('https://www.tiktok.com/@fojiboy512','_blank')">+ Follow</button><button class="btn msg" onclick="window.open('https://wa.me/923411699901','_blank')">💬 Message</button></div></div>
-<div class="box"><h2 id="aboutTitle">About Me</h2><p id="aboutText">Assalam-o-Alaikum! Mera naam Ejaz Ul Haq Dar hai, main Ajk Kashmir se hoon. Ye meri official website hai.</p></div>
-<div class="box"><h2 id="galleryTitle">My Gallery 📸 (29 Pictures)</h2><div class="gallery"><img src="pic1.jpg" onclick="openImg(this.src)"><img src="pic2.jpg" onclick="openImg(this.src)"><img src="pic3.jpg" onclick="openImg(this.src)"><img src="pic4.jpg" onclick="openImg(this.src)"><img src="pic5.jpg" onclick="openImg(this.src)"><img src="pic6.jpg" onclick="openImg(this.src)"><img src="pic7.jpg" onclick="openImg(this.src)"><img src="pic8.jpg" onclick="openImg(this.src)"><img src="pic9.jpg" onclick="openImg(this.src)"><img src="pic30.jpg" onclick="openImg(this.src)"><img src="pic26.jpg" onclick="openImg(this.src)" class="hidden"><img src="pic27.jpg" onclick="openImg(this.src)" class="hidden"><img src="pic28.jpg" onclick="openImg(this.src)" class="hidden"><img src="pic29.jpg" onclick="openImg(this.src)" class="hidden"></div><button class="see-btn" id="seeBtn" onclick="toggleGallery()">See More ↓</button></div>
-<div class="box"><h2 id="linksTitle">My Links 🔗</h2><a class="link" href="https://www.instagram.com/ejazulhaqdar" target="_blank"><b>📸 Instagram ➡️</b><span>https://www.instagram.com/ejazulhaqdar</span></a><a class="link" href="https://www.tiktok.com/@fojiboy512" target="_blank"><b>🎵 TikTok - @fojiboy512 ➡️</b><span>https://www.tiktok.com/@fojiboy512</span></a><a class="link" href="https://www.facebook.com/share/1DzMKxpSz2/" target="_blank"><b>📘 Facebook 1 ➡️</b><span>https://www.facebook.com/share/1DzMKxpSz2/</span></a><a class="link" href="https://www.facebook.com/share/191MUfNQv2/" target="_blank"><b>📘 Facebook 2 ➡️</b><span>https://www.facebook.com/share/191MUfNQv2/</span></a><a class="link" href="https://wa.me/923411699901" target="_blank"><b>💬 WhatsApp ➡️</b><span>https://wa.me/923411699901</span></a><a class="link" href="tel:+923411699901"><b>📞 Call Me ➡️</b><span>03411699901</span></a></div>
-<div class="box" style="text-align:center"><p>📍 Ajk Kashmir, Pakistan</p><p>© 2026 Ejaz Ul Haq Dar<br>All Copyright Reserved</p></div>
-<a class="wa" href="https://wa.me/923411699901" target="_blank">💬</a>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">EG</div><div><h1>EJAZ GALLERY</h1><small>PERSONAL PHOTO COLLECTION</small></div></div>
+    <div class="actions"><button class="btn" id="adminToggle">Admin</button><button class="btn primary" id="topLogin">Admin Login</button></div>
+  </header>
 
-<div id="lightbox"><button id="closeBtn" onclick="closeImg()">✕</button><img id="bigImg" src=""></div>
+  <section class="hero">
+    <div class="eyebrow">A collection of moments</div>
+    <h2>Every picture<br>has a story.</h2>
+    <p>Welcome to Ejaz Gallery. Explore the photo collections below. Tap any picture to open it in full screen.</p>
+  </section>
 
-<div id="settingsBg" onclick="closeSettings()"></div>
-<div id="settingsMenu">
-<div class="set-handle"></div>
-<div class="set-title">Settings ⚙️</div>
+  <section>
+    <div class="toolbar"><h3>Photo Gallery</h3><span id="photoCount" class="sub">Loading gallery…</span></div>
+    <div class="folders" id="folderFilters"><button class="chip active" data-id="all">All Photos</button></div>
+    <div id="gallery" class="grid"><div class="empty">Connecting to gallery…</div></div>
+  </section>
 
-<div class="set-label">DISPLAY</div>
-<button class="set-item" onclick="toggleDark()"><span class="left"><span class="icon">🌙</span> Dark Mode</span><span class="toggle" id="darkToggle"></span></button>
-<button class="set-item" onclick="toggleFont()"><span class="left"><span class="icon">🔠</span> Bara Text</span><span class="toggle" id="fontToggle"></span></button>
+  <section class="admin hidden" id="adminPanel">
+    <div id="loginArea">
+      <h3>Admin Access</h3><p class="sub">Sign in with the administrator email and password you created in Firebase Authentication.</p>
+      <form id="loginForm">
+        <div class="formrow"><input class="field" id="email" type="email" placeholder="Admin email" autocomplete="username" required><input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password" required></div>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="dashboard" class="hidden">
+      <div class="toolbar"><div><h3>Admin Dashboard</h3><p class="sub">Signed in as administrator</p></div><button class="btn danger" id="logout">Sign out</button></div>
+      <h4>Create a folder</h4>
+      <form id="folderForm" class="formrow"><input class="field" id="folderName" maxlength="50" placeholder="Folder name" required><button class="btn primary">Create Folder</button></form>
+      <h4>Add a photo by image URL</h4>
+      <form id="photoForm">
+        <div class="formrow"><input class="field" id="photoTitle" maxlength="80" placeholder="Photo title" required><input class="field" id="photoUrl" type="url" placeholder="https://image-link.jpg" required></div>
+        <div class="formrow"><select class="field" id="photoFolder"><option value="">No folder</option></select><button class="btn primary">Add Photo</button></div>
+      </form>
+      <p class="notice">This version stores photo links in Firestore. Firebase Storage is not enabled, so selecting a picture from your phone and uploading its file is not available yet. Use a direct, publicly accessible image URL for now. Do not paste private or temporary links.</p>
+      <div id="adminStatus" class="status" role="status"></div>
+      <h4>Manage folders</h4><div id="folderAdminList" class="adminlist"></div>
+      <h4>Manage photos</h4><div id="photoAdminList" class="adminlist"></div>
+    </div>
+    <div id="accessDenied" class="hidden"><h3>Admin access not permitted</h3><p class="sub">This signed-in account is not the configured administrator.</p></div>
+  </section>
+  <footer>© <span id="year"></span> Ejaz Gallery · Made for memories</footer>
+</div>
 
-<div class="set-label">LANGUAGE / ZUBAN</div>
-<button class="set-item" onclick="setLang('en')"><span class="left"><span class="icon">🇬🇧</span> English</span><span id="checkEn">✓</span></button>
-<button class="set-item" onclick="setLang('ur')"><span class="left"><span class="icon">🇵🇰</span> Urdu / Roman Urdu</span><span id="checkUr"></span></button>
+<div class="modal" id="lightbox" aria-label="Photo viewer"><button class="close" id="closeLightbox" aria-label="Close">×</button><img id="lightboxImage" alt="Expanded gallery photo"></div>
 
-<div class="set-label">GALLERY</div>
-<button class="set-item" onclick="setGalleryMode()"><span class="left"><span class="icon">🖼️</span> <span id="galleryModeText">Gallery: Pehle 7 Pics</span></span><span>›</span></button>
-<button class="set-item" onclick="goToGallery()"><span class="left"><span class="icon">📸</span> Gallery Dekho</span><span>›</span></button>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-<div class="set-label">MY LINKS 🔗</div>
-<button class="set-item" onclick="openLink('https://www.instagram.com/ejazulhaqdar')"><span class="left"><span class="icon">📸</span> Instagram</span><span>›</span></button>
-<button class="set-item" onclick="openLink('https://www.tiktok.com/@fojiboy512')"><span class="left"><span class="icon">🎵</span> TikTok - @fojiboy512</span><span>›</span></button>
-<button class="set-item" onclick="openLink('https://www.facebook.com/share/1DzMKxpSz2/')"><span class="left"><span class="icon">📘</span> Facebook 1</span><span>›</span></button>
-<button class="set-item" onclick="openLink('https://www.facebook.com/share/191MUfNQv2/')"><span class="left"><span class="icon">📘</span> Facebook 2</span><span>›</span></button>
-<button class="set-item" onclick="openLink('https://wa.me/923411699901')"><span class="left"><span class="icon">💬</span> WhatsApp</span><span>›</span></button>
-<button class="set-item" onclick="openLink('tel:+923411699901')"><span class="left"><span class="icon">📞</span> Call Me - 03411699901</span><span>›</span></button>
+  const firebaseConfig = {
+    apiKey: "AIzaSyA_zcqvx_tBAXUkED_h2l3u-WGSyHKXf4M",
+    authDomain: "ejaz-gallery.firebaseapp.com",
+    projectId: "ejaz-gallery",
+    storageBucket: "ejaz-gallery.firebasestorage.app",
+    messagingSenderId: "935204797810",
+    appId: "1:935204797810:web:b61579906502417f88b1eb",
+    measurementId: "G-CRBZJNHNWK"
+  };
+  const ADMIN_UID = "zyAYt4IgjHWXY0EbHX8qH7MR85F3";
 
-<div class="set-label">PROFILE</div>
-<button class="set-item" onclick="shareProfile()"><span class="left"><span class="icon">📤</span> Share Profile</span><span>›</span></button>
-<button class="set-item" onclick="copyLink()"><span class="left"><span class="icon">🔗</span> Copy Website Link</spa
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = id => document.getElementById(id);
+  let folders = [], photos = [], activeFolder = "all", isAdmin = false;
+
+  $("year").textContent = new Date().getFullYear();
+
+  function setStatus(message, error=false) {
+    $("adminStatus").textContent = message;
+    $("adminStatus").style.color = error ? "#ff9cac" : "#b9c4ff";
+  }
+  function safeText(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  function renderFilters() {
+    const el = $("folderFilters");
+    el.innerHTML = `<button class="chip ${activeFolder==="all"?"active":""}" data-id="all">All Photos</button>` +
+      folders.map(f => `<button class="chip ${activeFolder===f.id?"active":""}" data-id="${safeText(f.id)}">${safeText(f.name)}</button>`).join("");
+    el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeFolder=b.dataset.id; renderFilters(); renderGallery(); }));
+    const select = $("photoFolder");
+    if (select) select.innerHTML = `<option value="">No folder</option>` + folders.map(f => `<option value="${safeText(f.id)}">${safeText(f.name)}</option>`).join("");
+  }
+  function renderGallery() {
+    const visible = activeFolder==="all" ? photos : photos.filter(p => p.folderId===activeFolder);
+    $("photoCount").textContent = `${visible.length} photo${visible.length===1?"":"s"}`;
+    const gallery = $("gallery");
+    if (!visible.length) { gallery.innerHTML = `<div class="empty" style="grid-column:1/-1">No photos here yet. The gallery will show photos added by the administrator.</div>`; return; }
+    gallery.innerHTML = visible.map(p => `<article class="photo">
+      <button class="image" data-image="${safeText(p.imageUrl)}" data-title="${safeText(p.title)}" aria-label="Open ${safeText(p.title)}">
+        <img src="${safeText(p.imageUrl)}" alt="${safeText(p.title)}" loading="lazy" referrerpolicy="no-referrer">
+      </button><div class="photo-info"><div><strong>${safeText(p.title)}</strong><br><small>${safeText(folders.find(f=>f.id===p.folderId)?.name || "Gallery")}</small></div></div>
+    </article>`).join("");
+    gallery.querySelectorAll("button.image").forEach(b => b.addEventListener("click", () => {
+      $("lightboxImage").src=b.dataset.image; $("lightboxImage").alt=b.dataset.title; $("lightbox").classList.add("open");
+    }));
+    gallery.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.opacity=".2"; }, {once:true}));
+  }
+  function renderAdminLists() {
+    $("folderAdminList").innerHTML = folders.length ? folders.map(f => `<div class="adminitem"><span>📁 ${safeText(f.name)}</span><button class="btn danger" data-delete-folder="${safeText(f.id)}">Delete</button></div>`).join("") : `<p class="sub">No folders created.</p>`;
+    $("photoAdminList").innerHTML = photos.length ? photos.map(p => `<div class="adminitem"><span>🖼️ ${safeText(p.title)}</span><button class="btn danger" data-delete-photo="${safeText(p.id)}">Delete</button></div>`).join("") : `<p class="sub">No photos added.</p>`;
+    $("folderAdminList").querySelectorAll("[data-delete-folder]").forEach(b => b.addEventListener("click", async () => {
+      const id=b.dataset.deleteFolder;
+      if (!confirm("Delete this folder? Photos inside it will remain in the gallery without a folder.")) return;
+      try { await deleteDoc(doc(db,"folders",id)); const related=photos.filter(p=>p.folderId===id); await Promise.all(related.map(p=>deleteDoc(doc(db,"photos",p.id)))); setStatus("Folder deleted."); }
+      catch(e){setStatus(e.message,true);}
+    }));
+    $("photoAdminList").querySelectorAll("[data-delete-photo]").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm("Delete this photo entry?")) return;
+      try { await deleteDoc(doc(db,"photos",b.dataset.deletePhoto)); setStatus("Photo removed."); }
+      catch(e){setStatus(e.message,true);}
+    }));
+  }
+
+  onSnapshot(collection(db,"folders"), snap => {
+    folders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+    if (activeFolder!=="all" && !folders.some(f=>f.id===activeFolder)) activeFolder="all";
+    renderFilters(); renderGallery(); if(isAdmin) renderAdminLists();
+  }, err => { $("gallery").innerHTML=`<div class="empty">Could not load folders: ${safeText(err.message)}</div>`; });
+  onSnapshot(collection(db,"photos"), snap => {
+    photos=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderGallery(); if(isAdmin) renderAdminLists();
+  }, err => { $("gallery").innerHTML=`<div class="empty">Could not load photos: ${safeText(err.message)}</div>`; });
+
+  function showAdmin(open=true) { $("adminPanel").classList.toggle("hidden",!open); if(open) $("adminPanel").scrollIntoView({behavior:"smooth",block:"start"}); }
+  $("adminToggle").addEventListener("click",()=>showAdmin());
+  $("topLogin").addEventListener("click",()=>showAdmin());
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault(); setStatus("Signing in…");
+    try { await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value); }
+    catch(err){setStatus(err.message,true);}
+  });
+  $("logout").addEventListener("click",()=>signOut(auth));
+  onAuthStateChanged(auth,user=>{
+    isAdmin=!!user && user.uid===ADMIN_UID;
+    $("loginArea").classList.toggle("hidden",!!user);
+    $("dashboard").classList.toggle("hidden",!isAdmin);
+    $("accessDenied").classList.toggle("hidden",!user || isAdmin);
+    if(user && !isAdmin) signOut(auth);
+    if(isAdmin){setStatus("Admin signed in. You can manage the gallery.");renderAdminLists();renderFilters();}
+  });
+  $("folderForm").addEventListener("submit",async e=>{
+    e.preventDefault(); const name=$("folderName").value.trim(); if(!name)return;
+    try{await addDoc(collection(db,"folders"),{name,createdAt:serverTimestamp()});$("folderName").value="";setStatus("Folder created.");}
+    catch(err){setStatus(err.message,true);}
+  });
+  $("photoForm").addEventListener("submit",async e=>{
+    e.preventDefault(); const title=$("photoTitle").value.trim(), imageUrl=$("photoUrl").value.trim(), folderId=$("photoFolder").value;
+    try{
+      const url=new URL(imageUrl); if(!["https:","http:"].includes(url.protocol)) throw new Error("Enter a valid public image URL.");
+      await addDoc(collection(db,"photos"),{title,imageUrl:url.href,folderId,createdAt:serverTimestamp()});
+      $("photoTitle").value="";$("photoUrl").value="";setStatus("Photo link added to gallery.");
+    }catch(err){setStatus(err.message,true);}
+  });
+  $("closeLightbox").addEventListener("click",()=>$("lightbox").classList.remove("open"));
+  $("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox"))$("lightbox").classList.remove("open");});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("open");});
+</script>
+</body>
+</html>
